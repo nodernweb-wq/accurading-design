@@ -1,4 +1,10 @@
 {
+  "engines": {
+    "node": "22.x"
+  },
+  "overrides": {
+    "jose": "^5.9.6"
+  },
   "name": "accurading-design",
   "version": "1.0.0",
   "private": true,
