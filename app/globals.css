@@ -1,7 +1,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
+@layer base {
+  body {
+    background: #fbf8f2;
+    color: #14130f;
+    font-family: var(--font-sans, sans-serif);
+    -webkit-font-smoothing: antialiased;
+  }
+}
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
