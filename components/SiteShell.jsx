@@ -1,8 +1,8 @@
 'use client';
 import { usePathname } from 'next/navigation';
 
-// الهيدر والفوتر للموقع بس، مش للداشبورد
-export default function SiteShell({ header, footer, children }) {
+// الهيدر والفوتر والروبوت للموقع بس، مش للداشبورد
+export default function SiteShell({ header, footer, extras, children }) {
   const path = usePathname();
   if (path.startsWith('/dashboard')) return <>{children}</>;
   return (
@@ -11,6 +11,7 @@ export default function SiteShell({ header, footer, children }) {
       {header}
       <main id="main">{children}</main>
       {footer}
+      {extras}
     </>
   );
 }

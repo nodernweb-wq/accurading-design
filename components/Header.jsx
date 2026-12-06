@@ -42,13 +42,13 @@ export default function Header({ site, nav, headerCta }) {
           : "border-line/70 bg-ivory/85 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:h-[72px] md:px-8">
+      <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-4 md:h-[84px] md:px-6">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-3"
+          className="flex shrink-0 items-center"
           aria-label={`${site.name} home`}
         >
-          <span className="relative block h-9 w-36 sm:h-10 sm:w-44">
+          <span className="relative block h-12 w-48 sm:h-14 sm:w-56 md:h-16 md:w-64">
             <Image
               src={site.logo}
               alt={site.name}
@@ -59,15 +59,6 @@ export default function Header({ site, nav, headerCta }) {
             />
           </span>
         </Link>
-        {/* <span className="leading-none">
-            <span className={`block font-display text-xl font-bold tracking-tight transition-colors duration-300 ${light ? 'text-ivory' : ''}`}>
-              {site.name}
-            </span>
-            <span className={`mt-0.5 hidden text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 sm:block ${light ? 'text-ivory/70' : 'text-ink/55'}`}>
-              {site.tagline}
-            </span>
-          </span> */}
-
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {nav
             .filter((n) => n.href !== headerCta.href)

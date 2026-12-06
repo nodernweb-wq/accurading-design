@@ -6,12 +6,37 @@ import { Container, R, Btn } from './ui';
 export default async function CtaBand({ title, text, contact = true }) {
   const { home, site } = await getContent();
   const d = home.cta;
+  const wm = d.watermark;
   return (
-    <section className="px-5 pb-16 md:px-8 md:pb-24 mt-3">
+    <section className="px-5 pb-16 md:px-8 md:pb-24">
       <Container className="!px-0">
-        <div className="relative overflow-hidden rounded-[2rem] bg-navy px-6 py-14 text-center text-ivory md:px-12 md:py-20">
-          <span aria-hidden="true" className="absolute -right-16 -top-16 h-64 w-64 rounded-full border border-gold-400/30" />
-          <span aria-hidden="true" className="absolute -bottom-24 -left-10 h-72 w-72 rounded-full border border-gold-400/20" />
+        <div className="relative isolate overflow-hidden rounded-[2rem] bg-navy px-6 py-14 text-center text-ivory md:px-12 md:py-20">
+          {wm ? (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 -z-10 w-[340px] -translate-x-1/2 -translate-y-1/2 sm:w-[440px] md:w-[540px]"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={wm}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className="block h-auto w-full select-none"
+                style={{
+                  filter: 'brightness(255)',
+                  mixBlendMode: 'screen',
+                  opacity: (d.watermarkOpacity ?? 9) / 100,
+                }}
+              />
+            </div>
+          ) : (
+            <>
+              <span aria-hidden="true" className="absolute -right-16 -top-16 h-64 w-64 rounded-full border border-gold-400/30" />
+              <span aria-hidden="true" className="absolute -bottom-24 -left-10 h-72 w-72 rounded-full border border-gold-400/20" />
+            </>
+          )}
           <R as="h2" className="relative mx-auto max-w-2xl font-display text-4xl font-semibold leading-[1.05] md:text-5xl">{title ?? d.title}</R>
           <R i={1} as="p" className="relative mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-ivory/70">{text ?? d.text}</R>
           <R i={2} className="relative mt-8 flex flex-wrap justify-center gap-3">
