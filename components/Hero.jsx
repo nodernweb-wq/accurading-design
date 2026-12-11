@@ -197,7 +197,7 @@ export default function Hero({ hero: h, site }) {
         >
           <div className="w-full">
             <Container>
-              <div className="mx-auto max-w-2xl text-center md:mx-0 md:text-left">
+              <div className="mx-auto max-w-2xl text-center md:mx-0 md:text-start">
                 <Eyebrow className="rise" style={{ "--i": 0 }}>
                   {h.eyebrow}
                 </Eyebrow>
@@ -262,7 +262,7 @@ export default function Hero({ hero: h, site }) {
         >
           <div
             ref={barRef}
-            className="h-full origin-left bg-gold-400"
+            className="h-full origin-left rtl:origin-right bg-gold-400"
             style={{ transform: "scaleX(0)" }}
           />
         </div>
