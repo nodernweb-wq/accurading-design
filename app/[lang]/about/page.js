@@ -6,14 +6,18 @@ import Media from '@/components/Media';
 import ProcessSteps from '@/components/ProcessSteps';
 import CtaBand from '@/components/CtaBand';
 
-export const generateMetadata = () => metaFor('about');
+export async function generateMetadata({ params }) {
+  const { lang } = await params;
+  return metaFor('about', lang);
+}
 
-export default async function AboutPage() {
-  const { about: d } = await getContent();
+export default async function AboutPage({ params }) {
+  const { lang } = await params;
+  const { about: d } = await getContent(lang);
   return (
     <>
       <PageHero eyebrow={d.eyebrow} title={d.title} text={d.intro} />
-      <Container className="grid items-center gap-10 py-14 md:py-20 lg:grid-cols-2 lg:gap-16 mt-3">
+      <Container className="grid items-center gap-10 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
         <R><Media src={d.image} alt={d.imageAlt} sizes="(min-width:1024px) 520px, 92vw" className="aspect-[4/5] rounded-[2rem]" /></R>
         <div className="space-y-5">
           {d.story.map((s, i) => <R key={i} i={i} as="p" className="text-[16px] leading-[1.8] text-ink/75">{s}</R>)}
@@ -29,8 +33,8 @@ export default async function AboutPage() {
           ))}
         </Container>
       </section>
-      <ProcessSteps bg="bg-transparent" />
-      <CtaBand />
+      <ProcessSteps bg="bg-transparent" lang={lang} />
+      <CtaBand  lang={lang} />
     </>
   );
 }

@@ -11,25 +11,27 @@ import CtaBand from '@/components/CtaBand';
 import { getContent } from '@/lib/content';
 import { metaFor } from '@/lib/seo';
 
-export async function generateMetadata() {
-  const m = await metaFor('home');
+export async function generateMetadata({ params }) {
+  const { lang } = await params;
+  const m = await metaFor('home', lang);
   return { ...m, title: { absolute: m.title } };
 }
 
-export default async function Home() {
-  const { home, site } = await getContent();
+export default async function Home({ params }) {
+  const { lang } = await params;
+  const { home, site } = await getContent(lang);
   return (
     <>
       <Hero hero={home.hero} site={site} />
-      <Stats />
-      <ServicesSection />
-      <ProjectsSection />
-      <WhyUs />
-      <Testimonials />
-      <ProcessSteps bg="bg-transparent" />
-      <BlogPreview />
-      <FaqSection />
-      <CtaBand />
+      <Stats lang={lang} />
+      <ServicesSection lang={lang} />
+      <ProjectsSection lang={lang} />
+      <WhyUs lang={lang} />
+      <Testimonials lang={lang} />
+      <ProcessSteps bg="bg-transparent" lang={lang} />
+      <BlogPreview lang={lang} />
+      <FaqSection lang={lang} />
+      <CtaBand lang={lang} />
     </>
   );
 }

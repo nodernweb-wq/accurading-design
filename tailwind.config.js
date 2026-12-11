@@ -1,13 +1,14 @@
 /** @type {import('tailwindcss').Config} */
+// الألوان بقت متغيرات CSS (من الداشبورد). الصيغة دي بتخلي /50 /85 ... تفضل شغالة.
+const c = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 module.exports = {
   content: ['./app/**/*.{js,jsx}', './components/**/*.{js,jsx}'],
   theme: {
     extend: {
       colors: {
-        // مأخوذة من اللوجو: ذهبي + أسود + كحلي، والخلفيات light
-        ivory: '#FBF8F2', sand: '#F3ECDF', line: '#E6DCC8',
-        ink: '#14130F', navy: '#1D223F', night: '#101116',
-        gold: { 200: '#FBE6B3', 400: '#CDA86C', 500: '#B8934F', 600: '#A57D47', 700: '#7E5C2E' },
+        ivory: c('ivory'), sand: c('sand'), line: c('line'), ink: c('ink'), navy: c('navy'), night: c('night'),
+        gold: { 200: c('gold-200'), 400: c('gold-400'), 500: c('gold-500'), 600: c('gold-600'), 700: c('gold-700') },
       },
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],

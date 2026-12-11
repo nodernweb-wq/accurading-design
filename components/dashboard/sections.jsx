@@ -1,8 +1,10 @@
 'use client';
+import { useEffect, useState } from 'react';
 import { useEd } from './ctx';
 import { Group, Text, Num, Check, Pick, StringList, List, Media, MultiUpload } from './fields';
 import StoragePanel from './StoragePanel';
 import { SOCIAL_PLATFORMS } from '@/lib/socialOptions';
+import { DEFAULT_COLORS, PRESETS, COLOR_FIELDS, isHex, tokensFor, contrast } from '@/lib/themeColors';
 import { FONT_OPTIONS, DEFAULT_THEME, fontVar } from '@/lib/fontOptions';
 
 const MEDIA_HINT = 'Photos are optimized automatically. Videos: keep them under 30MB when possible.';
@@ -30,33 +32,44 @@ function SocialPick({ path }) {
 }
 
 function General() {
+  const { lang } = useEd();
+  const en = lang === 'en';
   return (
     <>
+      {!en && <p className="rounded-2xl bg-amber-100 p-3 text-xs font-medium text-amber-900">The website address, email, phone, WhatsApp, social icons and logo are shared with the English site. Edit those in English.</p>}
       <Group title="Business details" hint="Shown across the website and used for search engines.">
         <Text path="site.name" label="Business name" />
         <Text path="site.shortName" label="Short name" />
         <Text path="site.tagline" label="Tagline" />
         <Text path="site.description" label="Description (SEO)" multiline hint="Around 150 characters." />
         <StringList path="site.keywords" label="Keywords" max={20} />
-        <Text path="site.url" label="Website address" placeholder="https://accuradingdesign.com" />
+        {en && <Text path="site.url" label="Website address" placeholder="https://www.accurading-design.com" />}
       </Group>
       <Group title="Contact & social">
-        <Text path="site.email" label="Email" />
-        <Text path="site.phone" label="Phone number" />
-        <Text path="site.wa" label="WhatsApp number" hint="Digits only, with country code, no +. Example: 201055003322" />
+        {en && (
+          <>
+            <Text path="site.email" label="Email" />
+            <Text path="site.phone" label="Phone number" />
+            <Text path="site.wa" label="WhatsApp number" hint="Digits only, with country code, no +. Example: 201055003322" />
+          </>
+        )}
         <Text path="site.address" label="Address" />
         <Text path="site.hours" label="Working hours" />
         <StringList path="site.areas" label="Areas you serve" max={20} />
-        <List path="site.social" label="Social media icons (shown in the footer)" hint="Add as many as you like, in the order you want." max={12} make={() => ({ platform: 'instagram', url: '' })} title={(it) => SOCIAL_PLATFORMS.find((p) => p.key === it.platform)?.label || 'New icon'}>
-          {(p) => (<><SocialPick path={`${p}.platform`} /><Text path={`${p}.url`} label="Link" placeholder="https://…" /></>)}
-        </List>
+        {en && (
+          <List path="site.social" label="Social media icons (shown in the footer)" hint="Add as many as you like, in the order you want." max={12} make={() => ({ platform: 'instagram', url: '' })} title={(it) => SOCIAL_PLATFORMS.find((p) => p.key === it.platform)?.label || 'New icon'}>
+            {(p) => (<><SocialPick path={`${p}.platform`} /><Text path={`${p}.url`} label="Link" placeholder="https://…" /></>)}
+          </List>
+        )}
       </Group>
-      <Group title="Logo & share images" hint="What people see when your link is shared and in the browser tab.">
-        <Media path="site.logo" label="Logo" maxW={800} format="png" alpha hint="Wide logo with a transparent background works best." />
-        <Media path="site.seo.og" label="Social preview image (1200×630)" maxW={1200} format="jpeg" />
-        <Media path="site.seo.favicon" label="Favicon (square)" maxW={256} format="png" alpha />
-        <Media path="site.seo.apple" label="Apple touch icon (180×180)" maxW={180} format="png" />
-      </Group>
+      {en && (
+        <Group title="Logo & share images" hint="What people see when your link is shared and in the browser tab.">
+          <Media path="site.logo" label="Logo" maxW={800} format="png" alpha hint="Wide logo with a transparent background works best." />
+          <Media path="site.seo.og" label="Social preview image (1200×630)" maxW={1200} format="jpeg" />
+          <Media path="site.seo.favicon" label="Favicon (square)" maxW={256} format="png" alpha />
+          <Media path="site.seo.apple" label="Apple touch icon (180×180)" maxW={180} format="png" />
+        </Group>
+      )}
     </>
   );
 }
@@ -396,7 +409,7 @@ function Fonts() {
   const b = get('theme.bodyFont') ?? DEFAULT_THEME.bodyFont;
   return (
     <>
-      <Group title="Fonts" hint="Pick one font for headings and one for body text. The change applies to the whole website after you save.">
+      <Group title="Fonts" hint="Pick one font for headings and one for body text. This applies to the English website. The Arabic website uses its own Arabic fonts (Reem Kufi and Tajawal).">
         <FontPick path="theme.headingFont" label="Headings font" fallback={DEFAULT_THEME.headingFont} />
         <FontPick path="theme.bodyFont" label="Body text font" fallback={DEFAULT_THEME.bodyFont} />
       </Group>
@@ -409,6 +422,129 @@ function Fonts() {
         <p className="text-[11px] text-ink/50">Some fonts look best only in capitals or at larger sizes. Check the website after saving.</p>
       </Group>
     </>
+  );
+}
+
+function Languages() {
+  const { get, hasAr, createAr } = useEd();
+  const on = Boolean(get('i18n.arabicEnabled'));
+  return (
+    <>
+      <Group title="Arabic version" hint="Add an Arabic version of the whole website (right-to-left, pages under /ar). You can turn it off at any time without losing what you wrote.">
+        <Check path="i18n.arabicEnabled" label="Show the Arabic version on the website (adds a language button in the menu)" />
+        {on && !hasAr && <p className="rounded-xl bg-amber-100 p-3 text-xs font-medium text-amber-900">Arabic is on, but you have not created the Arabic content yet. Visitors will see English text with Arabic labels. Create it below, then translate.</p>}
+        {!on && hasAr && <p className="rounded-xl bg-sand p-3 text-xs text-ink/70">Arabic is off. The Arabic pages are hidden, and your Arabic content is saved and ready for when you turn it on.</p>}
+      </Group>
+      <Group title={hasAr ? 'Edit the Arabic content' : 'Create the Arabic content'}>
+        {hasAr ? (
+          <p className="text-sm text-ink/75">Use the <b>English | العربية</b> buttons at the top of the dashboard to switch between languages. Every section works the same way in both.</p>
+        ) : (
+          <>
+            <p className="text-sm text-ink/75">This makes a copy of your English content with the Arabic menu, buttons and section titles already written. Then you translate the rest (projects, prices, articles…) from each section. Nothing is shown to visitors until you turn Arabic on.</p>
+            <button type="button" onClick={createAr} className="press rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-ivory">Create the Arabic version</button>
+          </>
+        )}
+        <ul className="list-disc space-y-1 ps-5 text-xs text-ink/60">
+          <li>Phone, email, social icons and the logo are shared. Change them once in English.</li>
+          <li>Keep the "page address" of each project and article the same in both languages, so the language button finds the matching page.</li>
+          <li>Anything you add in English (a new project or article) must also be added in Arabic to appear there.</li>
+        </ul>
+      </Group>
+    </>
+  );
+}
+
+function ColorField({ k, label, hint }) {
+  const { get, set } = useEd();
+  const v = get(`theme.colors.${k}`) ?? DEFAULT_COLORS[k];
+  const [draft, setDraft] = useState(v);
+  useEffect(() => setDraft(v), [v]);
+  const commit = (x) => { setDraft(x); if (isHex(x)) set(`theme.colors.${k}`, x.toLowerCase()); };
+  return (
+    <div className="flex items-center gap-3">
+      <input type="color" aria-label={label} value={isHex(v) ? v : '#000000'} onChange={(e) => commit(e.target.value)} className="h-11 w-14 shrink-0 cursor-pointer rounded-lg border border-line bg-white p-1" />
+      <label className="min-w-0 flex-1">
+        <span className="mb-1 block text-xs font-semibold text-ink/70">{label}</span>
+        <input value={draft} onChange={(e) => commit(e.target.value)} maxLength={7} spellCheck={false} className="w-full rounded-xl border border-line bg-white px-3 py-2 font-mono text-sm uppercase outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/30" />
+        <span className="mt-1 block text-[11px] text-ink/50">{hint}</span>
+      </label>
+    </div>
+  );
+}
+
+function Badge({ ratio, label }) {
+  const ok = ratio >= 4.5;
+  return (
+    <li className={`flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-xs ${ok ? 'bg-green-100 text-green-900' : 'bg-red-100 text-red-900'}`}>
+      <span>{label}</span><b>{ratio.toFixed(1)} : 1 {ok ? '✓ readable' : '⚠ hard to read'}</b>
+    </li>
+  );
+}
+
+function Colors() {
+  const { get, set } = useEd();
+  const colors = { ...DEFAULT_COLORS, ...(get('theme.colors') ?? {}) };
+  const t = tokensFor(colors);
+  return (
+    <>
+      <Group title="Colour presets" hint="Start from a ready palette, then fine-tune below. Changes apply to both languages after you save.">
+        <div className="flex flex-wrap gap-2">
+          {PRESETS.map((p) => (
+            <button key={p.name} type="button" onClick={() => set('theme.colors', { ...p.colors })} className="press flex items-center gap-2 rounded-full border border-ink/20 bg-white px-3.5 py-2 text-xs font-bold hover:bg-sand">
+              <span className="flex">{['background', 'dark', 'accent'].map((k) => <span key={k} className="-ms-1 h-4 w-4 rounded-full border border-white first:ms-0" style={{ background: p.colors[k] }} />)}</span>
+              {p.name}
+            </button>
+          ))}
+          <button type="button" onClick={() => set('theme.colors', undefined)} className="press rounded-full border border-ink/20 px-3.5 py-2 text-xs font-bold hover:bg-sand">Reset to original</button>
+        </div>
+      </Group>
+      <Group title="Website colours">
+        {COLOR_FIELDS.map((f) => <ColorField key={f.key} k={f.key} label={f.label} hint={f.hint} />)}
+      </Group>
+      <Group title="Readability check" hint="Text should stay above 4.5 : 1 against its background to be comfortable to read.">
+        <ul className="space-y-2">
+          <Badge ratio={contrast(t.ink, t.ivory)} label="Text on the page background" />
+          <Badge ratio={contrast(t.ink, t.sand)} label="Text on soft sections" />
+          <Badge ratio={contrast(t.ivory, t.navy)} label="Light text on dark sections" />
+          <Badge ratio={contrast(t.ink, t['gold-400'])} label="Text on accent buttons" />
+          <Badge ratio={contrast(t['gold-700'], t.ivory)} label="Accent text on the page background" />
+        </ul>
+      </Group>
+      <Group title="Preview">
+        <div className="overflow-hidden rounded-2xl border" style={{ background: t.ivory, borderColor: t.line }}>
+          <div className="p-5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: t['gold-700'] }}>Interior design</p>
+            <h4 className="mt-2 font-display text-3xl font-semibold" style={{ color: t.ink }}>Quiet luxury, built with precision.</h4>
+            <p className="mt-2 text-sm" style={{ color: t.ink, opacity: 0.7 }}>From the first visit to the day you receive your keys.</p>
+            <span className="mt-4 inline-block rounded-full px-5 py-2 text-xs font-bold" style={{ background: t['gold-400'], color: t.ink }}>Chat on WhatsApp</span>
+          </div>
+          <div className="p-4 text-sm" style={{ background: t.sand, color: t.ink }}>A soft section with a card</div>
+          <div className="p-5 text-center" style={{ background: t.navy, color: t.ivory }}>
+            <p className="font-display text-xl">Have a unit that needs finishing?</p>
+            <span className="mt-2 inline-block rounded-full px-4 py-1.5 text-xs font-bold" style={{ background: t['gold-400'], color: t.ink }}>Book a consultation</span>
+          </div>
+          <div className="p-3 text-center text-xs" style={{ background: t.night, color: t.ivory }}>Footer</div>
+        </div>
+      </Group>
+    </>
+  );
+}
+
+const UI_LABELS = [
+  ['skip', 'Skip-to-content link'], ['home', '"Home" button (404 page)'], ['projects', '"Projects" button (404 page)'],
+  ['notFoundTitle', '404 page title'], ['notFoundText', '404 page text'], ['mostChosen', 'Badge on the highlighted price level'],
+  ['journalBack', 'Back link on an article'], ['moreJournal', 'Title above more articles'], ['moreProjects', 'Project navigation (accessibility)'],
+  ['fType', 'Project detail: Type'], ['fLocation', 'Project detail: Location'], ['fArea', 'Project detail: Area'], ['fScope', 'Project detail: Scope'], ['fDuration', 'Project detail: Duration'], ['fStatus', 'Project detail: Status'],
+  ['cWhatsapp', 'Contact page: WhatsApp'], ['cPhone', 'Contact page: Phone'], ['cEmail', 'Contact page: Email'], ['cStudio', 'Contact page: Studio'], ['cHours', 'Contact page: Hours'],
+  ['formError', 'Contact form: error message'], ['waHello', 'WhatsApp message: greeting ({name} = visitor name)'], ['waPhone', 'WhatsApp message: Phone'], ['waService', 'WhatsApp message: Service'], ['waUnit', 'WhatsApp message: Unit'], ['waNotes', 'WhatsApp message: Notes'],
+  ['langSwitch', 'Language button text'],
+];
+
+function UiLabels() {
+  return (
+    <Group title="Small labels" hint="Short texts used around the website. Edit them separately for each language.">
+      {UI_LABELS.map(([k, label]) => <Text key={k} path={`ui.${k}`} label={label} />)}
+    </Group>
   );
 }
 
@@ -436,6 +572,8 @@ function AssistantSettings() {
 
 export const SECTIONS = [
   { id: 'general', label: 'General & contact', Comp: General },
+  { id: 'languages', label: 'Languages (Arabic)', Comp: Languages },
+  { id: 'colors', label: 'Colours', Comp: Colors },
   { id: 'header', label: 'Header & menu', Comp: Header },
   { id: 'seo', label: 'Page titles (SEO)', Comp: PageSeo },
   { id: 'hero', label: 'Home: first screen', Comp: HomeHero },
@@ -450,6 +588,7 @@ export const SECTIONS = [
   { id: 'about', label: 'About', Comp: About },
   { id: 'contact', label: 'Contact page', Comp: Contact },
   { id: 'footer', label: 'Footer', Comp: Footer },
+  { id: 'labels', label: 'Small labels', Comp: UiLabels },
   { id: 'assistant', label: 'Assistant robot', Comp: AssistantSettings },
   { id: 'fonts', label: 'Fonts', Comp: Fonts },
   { id: 'storage', label: 'Media storage', Comp: StoragePanel },

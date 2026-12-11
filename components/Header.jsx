@@ -4,10 +4,13 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-export default function Header({ site, nav, headerCta }) {
+import LangSwitch from "./LangSwitch";
+
+export default function Header({ site, nav, headerCta, lang = "en", arabicEnabled = false, langLabel = "العربية" }) {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false); // false = شفاف فوق الـ hero
   const path = usePathname();
+  const home = lang === "ar" ? "/ar" : "/";
 
   useEffect(() => setOpen(false), [path]);
 
@@ -24,15 +27,16 @@ export default function Header({ site, nav, headerCta }) {
       setSolid(true);
       return;
     } // الصفحات اللي مفيهاش hero
-    const onScroll = () => setSolid(hero.getBoundingClientRect().bottom <= 72);
+    const onScroll = () => setSolid(hero.getBoundingClientRect().bottom <= 84);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [path]);
 
   const light = !solid && !open; // نص أبيض فوق الصورة
+  // الرئيسية (/ أو /ar) بتتطابق بالظبط، والباقي بالبداية
   const active = (href) =>
-    href === "/" ? path === "/" : path.startsWith(href);
+    href === "/" || href === "/ar" ? path === href : path.startsWith(href);
 
   return (
     <header
@@ -44,7 +48,7 @@ export default function Header({ site, nav, headerCta }) {
     >
       <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-4 md:h-[84px] md:px-6">
         <Link
-          href="/"
+          href={home}
           className="flex shrink-0 items-center"
           aria-label={`${site.name} home`}
         >
@@ -53,9 +57,9 @@ export default function Header({ site, nav, headerCta }) {
               src={site.logo}
               alt={site.name}
               fill
-              sizes="(max-width: 640px) 144px, 176px"
+              sizes="(max-width: 640px) 192px, 256px"
               priority
-              className="object-contain object-left"
+              className="object-contain object-left rtl:object-right"
             />
           </span>
         </Link>
@@ -82,16 +86,28 @@ export default function Header({ site, nav, headerCta }) {
             ))}
         </nav>
 
-        <Link
-          href={headerCta.href}
-          className={`press hidden rounded-full px-6 py-2.5 text-sm font-bold lg:inline-block ${
-            light
-              ? "bg-ivory text-ink hover:bg-gold-400"
-              : "bg-ink text-ivory hover:bg-navy"
-          }`}
-        >
-          {headerCta.label}
-        </Link>
+        <div className="hidden items-center gap-3 lg:flex">
+          <LangSwitch
+            lang={lang}
+            enabled={arabicEnabled}
+            label={langLabel}
+            className={`press rounded-full border px-4 py-2 text-sm font-semibold ${
+              light
+                ? "border-ivory/40 text-ivory hover:bg-ivory/10"
+                : "border-line text-ink hover:bg-sand"
+            }`}
+          />
+          <Link
+            href={headerCta.href}
+            className={`press rounded-full px-6 py-2.5 text-sm font-bold ${
+              light
+                ? "bg-ivory text-ink hover:bg-gold-400"
+                : "bg-ink text-ivory hover:bg-navy"
+            }`}
+          >
+            {headerCta.label}
+          </Link>
+        </div>
 
         <button
           onClick={() => setOpen((v) => !v)}
@@ -125,10 +141,16 @@ export default function Header({ site, nav, headerCta }) {
             {n.label}
           </Link>
         ))}
+        <LangSwitch
+          lang={lang}
+          enabled={arabicEnabled}
+          label={langLabel}
+          className="press mt-4 block rounded-full border border-line px-6 py-3 text-center text-sm font-semibold"
+        />
         <Link
           href={headerCta.href}
           tabIndex={open ? 0 : -1}
-          className="press mt-4 block rounded-full bg-ink px-6 py-3.5 text-center text-sm font-bold text-ivory"
+          className="press mt-3 block rounded-full bg-ink px-6 py-3.5 text-center text-sm font-bold text-ivory"
         >
           {headerCta.label}
         </Link>

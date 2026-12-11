@@ -8,14 +8,18 @@ import ServiceIcon from '@/components/ServiceIcon';
 import ProcessSteps from '@/components/ProcessSteps';
 import CtaBand from '@/components/CtaBand';
 
-export const generateMetadata = () => metaFor('services');
+export async function generateMetadata({ params }) {
+  const { lang } = await params;
+  return metaFor('services', lang);
+}
 
-export default async function ServicesPage() {
-  const { services, pageHeroes } = await getContent();
+export default async function ServicesPage({ params }) {
+  const { lang } = await params;
+  const { services, pageHeroes } = await getContent(lang);
   return (
     <>
       <PageHero {...pageHeroes.services} />
-      <Container className="space-y-16 py-14 md:space-y-24 md:py-20 mt-3">
+      <Container className="space-y-16 py-14 md:space-y-24 md:py-20">
         {services.map((s, i) => (
           <section key={s.id} id={s.id} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
             <R className={i % 2 ? 'lg:order-2' : ''}><Media src={s.image} alt={s.title} sizes="(min-width:1024px) 520px, 92vw" className="aspect-[4/3] rounded-[2rem]" /></R>
@@ -34,8 +38,8 @@ export default async function ServicesPage() {
           </section>
         ))}
       </Container>
-      <ProcessSteps />
-      <div className="pt-16 md:pt-24"><CtaBand /></div>
+      <ProcessSteps  lang={lang} />
+      <div className="pt-16 md:pt-24"><CtaBand  lang={lang} /></div>
     </>
   );
 }

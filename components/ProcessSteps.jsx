@@ -1,11 +1,11 @@
 import { getContent } from '@/lib/content';
 import { Container, Heading, R } from './ui';
 
-export default async function ProcessSteps({ bg = 'bg-sand/50' }) {
-  const { home, process } = await getContent();
+export default async function ProcessSteps({ bg = 'bg-sand/50', lang }) {
+  const { home, process } = await getContent(lang);
   const d = home.process;
   return (
-    <section className={`${bg} py-16 mt-3 md:py-24`}>
+    <section className={`${bg} py-16 md:py-24`}>
       <Container>
         <Heading eyebrow={d.eyebrow} title={d.title} />
         <ol className="mt-10 grid gap-8 md:grid-cols-4">

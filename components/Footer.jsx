@@ -4,10 +4,11 @@ import { Mail, Phone, MapPin } from 'lucide-react';
 import SocialIcon from './SocialIcon';
 import { socialLabel } from '@/lib/socialOptions';
 import { getContent } from '@/lib/content';
+import { lp } from '@/lib/i18n';
 import { Container } from './ui';
 
-export default async function Footer() {
-  const { site, nav, services, footer: f } = await getContent();
+export default async function Footer({ lang }) {
+  const { site, nav, services, footer: f } = await getContent(lang);
   // قايمة السوشيال من الداشبورد (والقديم site.socials كاحتياط)
   const social = (Array.isArray(site.social) ? site.social : Object.entries(site.socials ?? {}).map(([platform, url]) => ({ platform, url }))).filter((s) => s.url);
   const h = 'text-[11px] font-bold uppercase tracking-[0.2em] text-gold-400';
@@ -16,10 +17,10 @@ export default async function Footer() {
     <footer className="bg-night text-ivory">
       <Container className="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:py-16">
         <div>
-          <Link href="/" className="flex items-center gap-3">
-            <span className="relative h-11 w-11 overflow-hidden rounded-full bg-ink ring-1 ring-gold-400/40">
+          <Link href={lp(lang, '/')} className="flex items-center gap-3">
+            {/* <span className="relative h-11 w-11 overflow-hidden rounded-full bg-ink ring-1 ring-gold-400/40">
               <Image src={site.logo} alt="" fill sizes="44px" className="object-cover" />
-            </span>
+            </span> */}
             <span className="font-display text-2xl font-bold">{site.name}</span>
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-ivory/65">{f.blurb}</p>
@@ -32,7 +33,7 @@ export default async function Footer() {
 
         <div>
           <p className={h}>{f.servicesTitle}</p>
-          <ul className="mt-4 space-y-2.5">{services.map((s) => <li key={s.id}><Link href={`/services#${s.id}`} className={a}>{s.title}</Link></li>)}</ul>
+          <ul className="mt-4 space-y-2.5">{services.map((s) => <li key={s.id}><Link href={`${lp(lang, '/services')}#${s.id}`} className={a}>{s.title}</Link></li>)}</ul>
         </div>
 
         <div>

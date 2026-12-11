@@ -4,11 +4,11 @@ import { getContent } from '@/lib/content';
 import { Container, Eyebrow, R } from './ui';
 import Media from './Media';
 
-export default async function WhyUs() {
-  const { home } = await getContent();
+export default async function WhyUs({ lang }) {
+  const { home } = await getContent(lang);
   const d = home.why;
   return (
-    <section className="py-16 md:py-24 mt-3">
+    <section className="py-16 md:py-24">
       <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <R><Media src={d.image} alt={d.imageAlt} sizes="(min-width:1024px) 520px, 92vw" className="aspect-[4/5] rounded-[2rem]" /></R>
         <div>
@@ -22,7 +22,7 @@ export default async function WhyUs() {
               </R>
             ))}
           </ul>
-          <R i={6} className="mt-7"><Link href={d.link.href} className="inline-flex items-center gap-1.5 text-sm font-bold text-gold-700 hover:underline">{d.link.label} <ArrowUpRight size={16} /></Link></R>
+          <R i={6} className="mt-7"><Link href={d.link.href} className="inline-flex items-center gap-1.5 text-sm font-bold text-gold-700 hover:underline">{d.link.label} <ArrowUpRight size={16} className="rtl:-scale-x-100" /></Link></R>
         </div>
       </Container>
     </section>

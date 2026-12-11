@@ -24,7 +24,7 @@ export function Text({ path, label, hint, multiline, rows = 3, placeholder, type
   return (
     <label className="block">
       <span className={lab}>{label}</span>
-      <Tag className={inp} type={multiline ? undefined : type} rows={multiline ? rows : undefined} value={get(path) ?? ''} placeholder={placeholder} onChange={(e) => set(path, e.target.value)} />
+      <Tag dir="auto" className={inp} type={multiline ? undefined : type} rows={multiline ? rows : undefined} value={get(path) ?? ''} placeholder={placeholder} onChange={(e) => set(path, e.target.value)} />
       {hint && <span className="mt-1 block text-[11px] text-ink/50">{hint}</span>}
     </label>
   );
@@ -73,7 +73,7 @@ export function StringList({ path, label, max = 20, placeholder, multiline }) {
       <div className="space-y-2">
         {items.map((v, i) => (
           <div key={i} className="flex gap-2">
-            <Tag className={inp} rows={multiline ? 2 : undefined} value={v} placeholder={placeholder} onChange={(e) => set(path, items.map((x, j) => (j === i ? e.target.value : x)))} />
+            <Tag dir="auto" className={inp} rows={multiline ? 2 : undefined} value={v} placeholder={placeholder} onChange={(e) => set(path, items.map((x, j) => (j === i ? e.target.value : x)))} />
             <button type="button" aria-label="Remove" className={`${ghost} self-start`} onClick={() => set(path, items.filter((_, j) => j !== i))}>✕</button>
           </div>
         ))}

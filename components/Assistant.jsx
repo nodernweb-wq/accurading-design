@@ -25,23 +25,23 @@ const CSS = `
 function Robot() {
   return (
     <svg viewBox="0 0 64 78" width={W} height={H} aria-hidden="true" className="ast-float block drop-shadow-[0_6px_10px_rgba(16,17,22,0.35)]">
-      <line x1="32" y1="6" x2="32" y2="13" stroke="#1D223F" strokeWidth="2" />
-      <circle className="ast-led" cx="32" cy="4.5" r="3" fill="#E9C98B" />
-      <path d="M12 27C12 13 52 13 52 27Z" fill="#CDA86C" />
-      <rect x="28" y="13" width="8" height="13" rx="2" fill="#E6C98E" />
-      <rect x="8" y="25" width="48" height="5" rx="2.5" fill="#A57D47" />
-      <circle cx="10" cy="43" r="3" fill="#CDA86C" /><circle cx="54" cy="43" r="3" fill="#CDA86C" />
-      <rect x="12" y="29" width="40" height="28" rx="11" fill="#FBF8F2" stroke="#1D223F" strokeWidth="2.5" />
-      <rect x="17" y="34" width="30" height="18" rx="7" fill="#1D223F" />
-      <ellipse className="ast-eye" cx="26" cy="42" rx="2.8" ry="3.6" fill="#FBE6B3" />
-      <ellipse className="ast-eye" cx="38" cy="42" rx="2.8" ry="3.6" fill="#FBE6B3" />
-      <path d="M27 47.5Q32 51 37 47.5" stroke="#FBE6B3" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-      <rect x="9" y="60" width="8" height="13" rx="4" fill="#FBF8F2" stroke="#1D223F" strokeWidth="2" />
-      <rect x="47" y="60" width="8" height="13" rx="4" fill="#FBF8F2" stroke="#1D223F" strokeWidth="2" />
-      <rect x="55" y="52" width="3.5" height="24" rx="1.2" fill="#CDA86C" stroke="#A57D47" strokeWidth="1" />
-      <rect x="18" y="59" width="28" height="17" rx="7" fill="#1D223F" />
-      <rect x="25" y="64" width="14" height="3" rx="1.5" fill="#CDA86C" />
-      <rect x="28" y="69" width="8" height="2" rx="1" fill="#FBE6B3" opacity=".6" />
+      <line x1="32" y1="6" x2="32" y2="13" strokeWidth="2" className="stroke-navy" />
+      <circle className="ast-led fill-gold-200" cx="32" cy="4.5" r="3" />
+      <path d="M12 27C12 13 52 13 52 27Z" className="fill-gold-400" />
+      <rect x="28" y="13" width="8" height="13" rx="2" className="fill-gold-200" />
+      <rect x="8" y="25" width="48" height="5" rx="2.5" className="fill-gold-600" />
+      <circle cx="10" cy="43" r="3" className="fill-gold-400" /><circle cx="54" cy="43" r="3" className="fill-gold-400" />
+      <rect x="12" y="29" width="40" height="28" rx="11" strokeWidth="2.5" className="fill-ivory stroke-navy" />
+      <rect x="17" y="34" width="30" height="18" rx="7" className="fill-navy" />
+      <ellipse className="ast-eye fill-gold-200" cx="26" cy="42" rx="2.8" ry="3.6" />
+      <ellipse className="ast-eye fill-gold-200" cx="38" cy="42" rx="2.8" ry="3.6" />
+      <path d="M27 47.5Q32 51 37 47.5" strokeWidth="1.8" fill="none" strokeLinecap="round" className="stroke-gold-200" />
+      <rect x="9" y="60" width="8" height="13" rx="4" strokeWidth="2" className="fill-ivory stroke-navy" />
+      <rect x="47" y="60" width="8" height="13" rx="4" strokeWidth="2" className="fill-ivory stroke-navy" />
+      <rect x="55" y="52" width="3.5" height="24" rx="1.2" strokeWidth="1" className="fill-gold-400 stroke-gold-600" />
+      <rect x="18" y="59" width="28" height="17" rx="7" className="fill-navy" />
+      <rect x="25" y="64" width="14" height="3" rx="1.5" className="fill-gold-400" />
+      <rect x="28" y="69" width="8" height="2" rx="1" opacity=".6" className="fill-gold-200" />
     </svg>
   );
 }
@@ -92,7 +92,7 @@ export default function Assistant({ cfg, wa }) {
 
   // يختفي أثناء الـ scroll بتاع فيديو الـ hero (الصفحة الرئيسية بس)، ويرجع بعد ما يخلص
   useEffect(() => {
-    const hero = path === '/' && cfg.hideOnHero ? document.getElementById('top') : null;
+    const hero = (path === '/' || path === '/ar') && cfg.hideOnHero ? document.getElementById('top') : null;
     if (!hero) { setHidden(false); return; }
     const onScroll = () => setHidden(window.scrollY > 24 && hero.getBoundingClientRect().bottom > window.innerHeight * 1.02);
     onScroll();
@@ -186,13 +186,13 @@ export default function Assistant({ cfg, wa }) {
         )}
 
         {greet && !open && (
-          <div className="ast-bubble z-[60] rounded-2xl bg-ivory p-3 pr-8 text-ink shadow-xl ring-1 ring-ink/10"
+          <div className="ast-bubble z-[60] rounded-2xl bg-ivory p-3 pe-8 text-ink shadow-xl ring-1 ring-ink/10"
             style={{ position: 'fixed', top: clamp(cy - 34, EDGE, vp.h - 110), maxWidth: bubbleMax, ...(dir > 0 ? { left: cx + 40 } : { right: vp.w - (cx - 40) }) }}>
-            <button type="button" onClick={() => { setGreet(false); setOpen(true); }} className="block text-left">
+            <button type="button" onClick={() => { setGreet(false); setOpen(true); }} className="block text-start">
               <p className="text-sm font-bold leading-snug">{cfg.greeting}</p>
               <p className="mt-0.5 text-xs text-ink/65">{cfg.hint}</p>
             </button>
-            <button type="button" aria-label="Dismiss" onClick={() => setGreet(false)} className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full text-ink/50 hover:bg-ink/10"><X size={13} /></button>
+            <button type="button" aria-label="Dismiss" onClick={() => setGreet(false)} className="absolute end-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full text-ink/50 hover:bg-ink/10"><X size={13} /></button>
           </div>
         )}
 

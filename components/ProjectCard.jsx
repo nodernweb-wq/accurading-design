@@ -1,9 +1,10 @@
 import Link from 'next/link';
+import { lp } from '@/lib/i18n';
 import Media from './Media';
 
-export default function ProjectCard({ p, sizes = '(min-width:1024px) 360px, (min-width:640px) 46vw, 92vw' }) {
+export default function ProjectCard({ p, sizes = '(min-width:1024px) 360px, (min-width:640px) 46vw, 92vw', lang }) {
   return (
-    <Link href={`/portfolio/${p.slug}`} className="zoom group block">
+    <Link href={lp(lang, `/portfolio/${p.slug}`)} className="zoom group block">
       <Media src={p.image} alt={`${p.title}, ${p.type} in ${p.location}`} sizes={sizes} className="aspect-[4/3] rounded-3xl" />
       <div className="mt-4 flex items-start justify-between gap-3">
         <div>
