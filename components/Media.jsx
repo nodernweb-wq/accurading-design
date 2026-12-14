@@ -30,12 +30,13 @@ export default function Media({ src, alt, sizes, priority = false, className = '
       width={0}
       height={0}
       sizes={sizes}
+      quality={95}
       priority={priority}
       style={{ width: '100%', height: 'auto' }}
       className="block"
     />
   ) : (
-    <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+    <Image src={src} alt={alt} fill sizes={sizes} quality={95} priority={priority} className="object-cover" />
   );
 
   return (

@@ -193,7 +193,7 @@ function Projects() {
         <Text path="pageHeroes.portfolio.text" label="Text" multiline rows={2} />
       </Group>
       <Group title="Projects" hint="Each project gets its own page.">
-        <List path="projects" label="Projects" max={60} make={() => ({ slug: '', title: '', type: '', location: '', area: '', scope: '', status: 'Delivered', duration: '', summary: '', image: '', gallery: [] })} title={(it) => it.title || 'New project'}>
+        <List path="projects" label="Projects" max={60} make={() => ({ slug: '', title: '', type: '', location: '', area: '', scope: '', status: 'Delivered', duration: '', summary: '', image: '', imageSize: { w: 0, h: 0 }, gallery: [] })} title={(it) => it.title || 'New project'}>
           {(p) => (
             <>
               <Text path={`${p}.title`} label="Project name" />
@@ -206,7 +206,7 @@ function Projects() {
                 <Text path={`${p}.duration`} label="Duration" placeholder="5 months" />
               </div>
               <Text path={`${p}.summary`} label="Short description" multiline rows={3} />
-              <Media path={`${p}.image`} label="Cover image" maxW={1600} />
+              <Media path={`${p}.image`} sizePath={`${p}.imageSize`} label="Cover image" maxW={1600} />
               <MultiUpload path={`${p}.gallery`} max={30} asString allow="any" />
               <List path={`${p}.gallery`} label="Gallery (photos or videos)" max={30} make={() => ''} title={(_, i) => `Item ${i + 1}`}>
                 {(g) => <Media path={g} allow="any" maxW={1600} hint={MEDIA_HINT} />}
