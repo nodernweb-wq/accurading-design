@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }) {
 
         <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3 lg:grid-cols-6">
           {facts.map(([k, v]) => (
-            <div key={k} className="bg-white p-4 md:p-5">
+            <div key={k} className="bg-card p-4 md:p-5">
               <dt className="text-[11px] font-bold uppercase tracking-wider text-gold-700">{k}</dt>
               <dd className="mt-1 text-sm font-semibold">{v}</dd>
             </div>

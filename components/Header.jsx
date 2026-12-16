@@ -33,8 +33,7 @@ export default function Header({ site, nav, headerCta, lang = "en", arabicEnable
     return () => window.removeEventListener("scroll", onScroll);
   }, [path]);
 
-  const light = !solid && !open; // نص أبيض فوق الصورة
-  // الرئيسية (/ أو /ar) بتتطابق بالظبط، والباقي بالبداية
+  const light = !solid && !open; // نص فاتح فوق الصورة
   const active = (href) =>
     href === "/" || href === "/ar" ? path === href : path.startsWith(href);
 
@@ -43,15 +42,11 @@ export default function Header({ site, nav, headerCta, lang = "en", arabicEnable
       className={`fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
         light
           ? "border-transparent bg-transparent"
-          : "border-line/70 bg-ivory/85 backdrop-blur-md"
+          : "border-line/70 bg-header/85 backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-4 md:h-[84px] md:px-6">
-        <Link
-          href={home}
-          className="flex shrink-0 items-center"
-          aria-label={`${site.name} home`}
-        >
+        <Link href={home} className="flex shrink-0 items-center" aria-label={`${site.name} home`}>
           <span className="relative block h-12 w-48 sm:h-14 sm:w-56 md:h-16 md:w-64">
             <Image
               src={site.logo}
@@ -77,8 +72,8 @@ export default function Header({ site, nav, headerCta, lang = "en", arabicEnable
                       ? "text-gold-400"
                       : "text-gold-700"
                     : light
-                      ? "text-ivory/85 hover:text-gold-400"
-                      : "text-ink/75 hover:text-gold-700"
+                      ? "text-herotext/85 hover:text-gold-400"
+                      : "text-headertext/75 hover:text-gold-700"
                 }`}
               >
                 {n.label}
@@ -93,16 +88,16 @@ export default function Header({ site, nav, headerCta, lang = "en", arabicEnable
             label={langLabel}
             className={`press rounded-full border px-4 py-2 text-sm font-semibold ${
               light
-                ? "border-ivory/40 text-ivory hover:bg-ivory/10"
-                : "border-line text-ink hover:bg-sand"
+                ? "border-herotext/40 text-herotext hover:bg-herotext/10"
+                : "border-line text-headertext hover:bg-sand"
             }`}
           />
           <Link
             href={headerCta.href}
             className={`press rounded-full px-6 py-2.5 text-sm font-bold ${
               light
-                ? "bg-ivory text-ink hover:bg-gold-400"
-                : "bg-ink text-ivory hover:bg-navy"
+                ? "bg-herotext text-heroover hover:bg-gold-400"
+                : "bg-button text-buttontext hover:bg-button/85"
             }`}
           >
             {headerCta.label}
@@ -116,8 +111,8 @@ export default function Header({ site, nav, headerCta, lang = "en", arabicEnable
           aria-label={open ? "Close menu" : "Open menu"}
           className={`press grid h-11 w-11 place-items-center rounded-full border lg:hidden ${
             light
-              ? "border-ivory/40 bg-transparent text-ivory"
-              : "border-line bg-white text-ink"
+              ? "border-herotext/40 bg-transparent text-herotext"
+              : "border-line bg-card text-headertext"
           }`}
         >
           {open ? <X size={18} /> : <Menu size={18} />}
@@ -128,7 +123,7 @@ export default function Header({ site, nav, headerCta, lang = "en", arabicEnable
         id="mobile-menu"
         data-open={open}
         aria-hidden={!open}
-        className="menu absolute inset-x-0 top-full border-b border-line bg-ivory px-5 pb-5 pt-2 shadow-xl lg:hidden"
+        className="menu absolute inset-x-0 top-full border-b border-line bg-header px-5 pb-5 pt-2 text-headertext shadow-xl lg:hidden"
       >
         {nav.map((n) => (
           <Link
@@ -150,7 +145,7 @@ export default function Header({ site, nav, headerCta, lang = "en", arabicEnable
         <Link
           href={headerCta.href}
           tabIndex={open ? 0 : -1}
-          className="press mt-3 block rounded-full bg-ink px-6 py-3.5 text-center text-sm font-bold text-ivory"
+          className="press mt-3 block rounded-full bg-button px-6 py-3.5 text-center text-sm font-bold text-buttontext"
         >
           {headerCta.label}
         </Link>

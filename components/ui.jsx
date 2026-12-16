@@ -20,11 +20,11 @@ export function Heading({ eyebrow, title, text, center = false, className = '' }
 }
 
 const variants = {
-  gold: 'bg-gold-400 text-ink hover:bg-gold-500',
-  dark: 'bg-ink text-ivory hover:bg-navy',
+  gold: 'bg-gold-400 text-onaccent hover:bg-gold-500',
+  dark: 'bg-button text-buttontext hover:bg-button/85',
   ghost: 'border border-ink/20 text-ink hover:bg-ink/5',
-  light: 'bg-ivory text-ink hover:bg-white',
-  'outline-light': 'border border-white/30 text-white hover:bg-white/10',
+  light: 'bg-ivory text-ink hover:bg-card',
+  'outline-light': 'border border-bannertext/30 text-bannertext hover:bg-bannertext/10',
 };
 export function Btn({ href, variant = 'gold', external = false, className = '', children }) {
   const cls = `press inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold ${variants[variant]} ${className}`;

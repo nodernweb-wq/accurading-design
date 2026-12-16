@@ -33,7 +33,7 @@ export default async function ContactPage({ params }) {
                 <span className="min-w-0"><span className="block text-[11px] font-bold uppercase tracking-wider text-ink/50">{label}</span><span className="block break-words text-sm font-semibold" dir="auto">{value}</span></span>
               </>
             );
-            const cls = 'lift flex items-center gap-4 rounded-2xl border border-line bg-white p-4';
+            const cls = 'lift flex items-center gap-4 rounded-2xl border border-line bg-card p-4';
             return (
               <R as="li" key={label} i={i}>
                 {href ? <a href={href} className={cls} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{body}</a> : <div className={cls}>{body}</div>}

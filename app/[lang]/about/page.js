@@ -26,7 +26,7 @@ export default async function AboutPage({ params }) {
       <section className="bg-sand/50 py-14 md:py-20">
         <Container className="grid gap-5 md:grid-cols-3">
           {d.values.map((v, i) => (
-            <R key={v.title} i={i} className="rounded-3xl border border-line bg-white p-6">
+            <R key={v.title} i={i} className="rounded-3xl border border-line bg-card p-6">
               <h3 className="font-display text-2xl font-bold">{v.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink/65">{v.text}</p>
             </R>

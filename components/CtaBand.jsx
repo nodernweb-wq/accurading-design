@@ -10,7 +10,7 @@ export default async function CtaBand({ title, text, contact = true, lang }) {
   return (
     <section className="px-5 pb-16 md:px-8 md:pb-24">
       <Container className="!px-0">
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-navy px-6 py-14 text-center text-ivory md:px-12 md:py-20">
+        <div className="relative isolate overflow-hidden rounded-[2rem] bg-navy px-6 py-14 text-center text-bannertext md:px-12 md:py-20">
           {wm ? (
             <div
               aria-hidden="true"
@@ -52,7 +52,7 @@ export default async function CtaBand({ title, text, contact = true, lang }) {
           <R
             i={1}
             as="p"
-            className="relative mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-ivory/70"
+            className="relative mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-bannertext/70"
           >
             {text ?? d.text}
           </R>

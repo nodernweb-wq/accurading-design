@@ -18,7 +18,7 @@ export default async function ServicesSection({ lang }) {
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s, i) => (
             <R key={s.id} i={i}>
-              <Link href={`${lp(lang, '/services')}#${s.id}`} className="lift block h-full rounded-3xl border border-line bg-white p-6">
+              <Link href={`${lp(lang, '/services')}#${s.id}`} className="lift block h-full rounded-3xl border border-line bg-card p-6">
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-gold-200/70 text-gold-700"><ServiceIcon name={s.icon} /></span>
                 <h3 className="mt-5 font-display text-2xl font-bold leading-tight">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink/65">{s.short}</p>

@@ -12,7 +12,7 @@ export default async function Testimonials({ lang }) {
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {testimonials.map((t, i) => (
             <R key={i} i={i}>
-              <figure className="h-full rounded-3xl border border-line bg-white p-6">
+              <figure className="h-full rounded-3xl border border-line bg-card p-6">
                 <Quote size={26} className="text-gold-400" aria-hidden="true" />
                 <blockquote className="mt-4 text-[15px] leading-relaxed text-ink/80">{t.text}</blockquote>
                 <figcaption className="mt-5 border-t border-line pt-4">

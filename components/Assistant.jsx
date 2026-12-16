@@ -171,7 +171,7 @@ export default function Assistant({ cfg, wa }) {
           <nav aria-label={`${cfg.name} menu`} className="z-[60]">
             {hasTitle && (
               <div style={{ ...anchor(at(0).x - dir * 0, top - 34), zIndex: 60 }}>
-                <span className="ast-pop inline-block rounded-full bg-ink/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gold-200">{cfg.menuTitle}</span>
+                <span className="ast-pop inline-block rounded-full bg-button/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-buttontext">{cfg.menuTitle}</span>
               </div>
             )}
             {items.map((item, i) => {

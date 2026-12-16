@@ -8,7 +8,7 @@ const clean = (v, max) => String(v || '').replace(/[\r\u0000-\u0008]/g, '').trim
 // بيجهّز رسالة واتساب بالبيانات (من غير backend ومن غير تخزين أي بيانات)
 export default function ContactForm({ form: f, site, ui }) {
   const [err, setErr] = useState('');
-  const inp = 'w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30';
+  const inp = 'w-full rounded-xl border border-line bg-card px-4 py-3 text-sm outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-400/30';
   const lab = 'mb-1.5 block text-xs font-bold text-ink/70';
 
   function onSubmit(e) {
@@ -25,7 +25,7 @@ export default function ContactForm({ form: f, site, ui }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 rounded-3xl border border-line bg-white p-5 md:p-8" noValidate>
+    <form onSubmit={onSubmit} className="space-y-4 rounded-3xl border border-line bg-card p-5 md:p-8" noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
         <label><span className={lab}>{f.name}</span><input name="name" className={inp} autoComplete="name" maxLength={80} required /></label>
         <label><span className={lab}>{f.phone}</span><input name="phone" type="tel" className={inp} autoComplete="tel" maxLength={20} required /></label>

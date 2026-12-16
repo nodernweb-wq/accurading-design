@@ -159,7 +159,7 @@ export default function Hero({ hero: h, site }) {
 
   return (
     <section id="top" ref={sectionRef} className="relative h-[560vh]">
-      <div ref={stageRef} className="sticky top-0 h-svh overflow-hidden bg-ink">
+      <div ref={stageRef} className="sticky top-0 h-svh overflow-hidden bg-heroover">
         {/* الصورة الأولى كـ poster (مهمة للـ LCP) والـ canvas فوقها */}
         <div className="settle absolute inset-0">
           <Image
@@ -181,7 +181,7 @@ export default function Hero({ hero: h, site }) {
         {/* فلتر dark: ظاهر على أول فريم بس، وبيختفي أول ما تعمل scroll */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/45 to-transparent transition-opacity duration-500 ${
+          className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-heroover/85 via-heroover/45 to-transparent transition-opacity duration-500 ${
             phase === "start" ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -202,14 +202,14 @@ export default function Hero({ hero: h, site }) {
                   {h.eyebrow}
                 </Eyebrow>
                 <h1
-                  className="rise mt-4 font-display text-[2.7rem] font-semibold leading-[1.02] tracking-tight text-ivory sm:text-6xl lg:text-7xl"
+                  className="rise mt-4 font-display text-[2.7rem] font-semibold leading-[1.02] tracking-tight text-herotext sm:text-6xl lg:text-7xl"
                   style={{ "--i": 1 }}
                 >
                   {h.title[0]}{" "}
                   <em className="gold-text pr-1 italic">{h.title[1]}</em>
                 </h1>
                 <p
-                  className="rise mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-ivory/90 md:mx-0 md:text-lg"
+                  className="rise mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-herotext/90 md:mx-0 md:text-lg"
                   style={{ "--i": 2 }}
                 >
                   {h.text}
@@ -223,16 +223,16 @@ export default function Hero({ hero: h, site }) {
                   </Btn>
                   <a
                     href={h.secondaryCta.href}
-                    className="inline-flex items-center gap-2 rounded-full border border-ivory/50 px-6 py-3 text-sm font-medium text-ivory transition-colors hover:border-gold-400 hover:text-gold-400"
+                    className="inline-flex items-center gap-2 rounded-full border border-herotext/50 px-6 py-3 text-sm font-medium text-herotext transition-colors hover:border-gold-400 hover:text-gold-400"
                   >
                     {h.secondaryCta.label}
                   </a>
                 </div>
                 <p
-                  className="rise mt-6 text-sm text-ivory/80"
+                  className="rise mt-6 text-sm text-herotext/80"
                   style={{ "--i": 4 }}
                 >
-                  <span className="font-display font-bold text-ivory">
+                  <span className="font-display font-bold text-herotext">
                     {h.badge.title}
                   </span>{" "}
                   {h.badge.text}
@@ -245,12 +245,12 @@ export default function Hero({ hero: h, site }) {
         {/* مؤشر الـ scroll: بيظهر مع أول فريم بس */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 bottom-6 flex flex-col items-center gap-2 text-xs text-ivory transition-opacity duration-300 md:bottom-10 ${
+          className={`pointer-events-none absolute inset-x-0 bottom-6 flex flex-col items-center gap-2 text-xs text-herotext transition-opacity duration-300 md:bottom-10 ${
             phase === "start" ? "opacity-100" : "opacity-0"
           }`}
         >
           <span>{h.scrollHint ?? "Scroll"}</span>
-          <span className="relative block h-12 w-px overflow-hidden bg-ivory/30">
+          <span className="relative block h-12 w-px overflow-hidden bg-herotext/30">
             <span className="cue-dot absolute left-0 top-0 block h-5 w-px bg-gold-400" />
           </span>
         </div>
@@ -258,7 +258,7 @@ export default function Hero({ hero: h, site }) {
         {/* خط تقدم رفيع تحت */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[2px] bg-ivory/10"
+          className="absolute inset-x-0 bottom-0 h-[2px] bg-herotext/10"
         >
           <div
             ref={barRef}

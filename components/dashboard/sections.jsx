@@ -1,21 +1,55 @@
-'use client';
-import { useEffect, useState } from 'react';
-import { useEd } from './ctx';
-import { Group, Text, Num, Check, Pick, StringList, List, Media, MultiUpload } from './fields';
-import StoragePanel from './StoragePanel';
-import { SOCIAL_PLATFORMS } from '@/lib/socialOptions';
-import { DEFAULT_COLORS, PRESETS, COLOR_FIELDS, isHex, tokensFor, contrast } from '@/lib/themeColors';
-import { FONT_OPTIONS, DEFAULT_THEME, fontVar } from '@/lib/fontOptions';
+"use client";
+import { useEffect, useState } from "react";
+import { useEd } from "./ctx";
+import {
+  Group,
+  Text,
+  Num,
+  Check,
+  Pick,
+  StringList,
+  List,
+  Media,
+  MultiUpload,
+} from "./fields";
+import StoragePanel from "./StoragePanel";
+import { SOCIAL_PLATFORMS } from "@/lib/socialOptions";
+import {
+  PRESETS,
+  COLOR_GROUPS,
+  isHex,
+  resolveColors,
+  contrast,
+} from "@/lib/themeColors";
+import { FONT_OPTIONS, DEFAULT_THEME, fontVar } from "@/lib/fontOptions";
 
-const MEDIA_HINT = 'Photos are optimized automatically. Videos: keep them under 30MB when possible.';
-const PAGE_KEYS = [['home', 'Home'], ['services', 'Services'], ['portfolio', 'Projects'], ['pricing', 'Pricing'], ['blog', 'Journal'], ['about', 'About'], ['contact', 'Contact']];
+const MEDIA_HINT =
+  "Photos are optimized automatically. Videos: keep them under 30MB when possible.";
+const PAGE_KEYS = [
+  ["home", "Home"],
+  ["services", "Services"],
+  ["portfolio", "Projects"],
+  ["pricing", "Pricing"],
+  ["blog", "Journal"],
+  ["about", "About"],
+  ["contact", "Contact"],
+];
 
 // عنوان + وصف + لينك لقسم في الصفحة الرئيسية
 const SectionHead = ({ base, label, link }) => (
   <Group title={label}>
     <Text path={`${base}.eyebrow`} label="Small label above the title" />
     <Text path={`${base}.title`} label="Title" />
-    {link && (<><Text path={`${base}.link.label`} label="Link text" /><Text path={`${base}.link.href`} label="Link address" hint="Example: /portfolio" /></>)}
+    {link && (
+      <>
+        <Text path={`${base}.link.label`} label="Link text" />
+        <Text
+          path={`${base}.link.href`}
+          label="Link address"
+          hint="Example: /portfolio"
+        />
+      </>
+    )}
   </Group>
 );
 
@@ -23,9 +57,19 @@ function SocialPick({ path }) {
   const { get, set } = useEd();
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-semibold text-ink/70">Platform</span>
-      <select className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm" value={get(path) ?? 'instagram'} onChange={(e) => set(path, e.target.value)}>
-        {SOCIAL_PLATFORMS.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}
+      <span className="mb-1 block text-xs font-semibold text-ink/70">
+        Platform
+      </span>
+      <select
+        className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm"
+        value={get(path) ?? "instagram"}
+        onChange={(e) => set(path, e.target.value)}
+      >
+        {SOCIAL_PLATFORMS.map((p) => (
+          <option key={p.key} value={p.key}>
+            {p.label}
+          </option>
+        ))}
       </select>
     </label>
   );
@@ -33,41 +77,105 @@ function SocialPick({ path }) {
 
 function General() {
   const { lang } = useEd();
-  const en = lang === 'en';
+  const en = lang === "en";
   return (
     <>
-      {!en && <p className="rounded-2xl bg-amber-100 p-3 text-xs font-medium text-amber-900">The website address, email, phone, WhatsApp, social icons and logo are shared with the English site. Edit those in English.</p>}
-      <Group title="Business details" hint="Shown across the website and used for search engines.">
+      {!en && (
+        <p className="rounded-2xl bg-amber-100 p-3 text-xs font-medium text-amber-900">
+          The website address, email, phone, WhatsApp, social icons and logo are
+          shared with the English site. Edit those in English.
+        </p>
+      )}
+      <Group
+        title="Business details"
+        hint="Shown across the website and used for search engines."
+      >
         <Text path="site.name" label="Business name" />
         <Text path="site.shortName" label="Short name" />
         <Text path="site.tagline" label="Tagline" />
-        <Text path="site.description" label="Description (SEO)" multiline hint="Around 150 characters." />
+        <Text
+          path="site.description"
+          label="Description (SEO)"
+          multiline
+          hint="Around 150 characters."
+        />
         <StringList path="site.keywords" label="Keywords" max={20} />
-        {en && <Text path="site.url" label="Website address" placeholder="https://www.accurading-design.com" />}
+        {en && (
+          <Text
+            path="site.url"
+            label="Website address"
+            placeholder="https://www.accurading-design.com"
+          />
+        )}
       </Group>
       <Group title="Contact & social">
         {en && (
           <>
             <Text path="site.email" label="Email" />
             <Text path="site.phone" label="Phone number" />
-            <Text path="site.wa" label="WhatsApp number" hint="Digits only, with country code, no +. Example: 201055003322" />
+            <Text
+              path="site.wa"
+              label="WhatsApp number"
+              hint="Digits only, with country code, no +. Example: 201055003322"
+            />
           </>
         )}
         <Text path="site.address" label="Address" />
         <Text path="site.hours" label="Working hours" />
         <StringList path="site.areas" label="Areas you serve" max={20} />
         {en && (
-          <List path="site.social" label="Social media icons (shown in the footer)" hint="Add as many as you like, in the order you want." max={12} make={() => ({ platform: 'instagram', url: '' })} title={(it) => SOCIAL_PLATFORMS.find((p) => p.key === it.platform)?.label || 'New icon'}>
-            {(p) => (<><SocialPick path={`${p}.platform`} /><Text path={`${p}.url`} label="Link" placeholder="https://…" /></>)}
+          <List
+            path="site.social"
+            label="Social media icons (shown in the footer)"
+            hint="Add as many as you like, in the order you want."
+            max={12}
+            make={() => ({ platform: "instagram", url: "" })}
+            title={(it) =>
+              SOCIAL_PLATFORMS.find((p) => p.key === it.platform)?.label ||
+              "New icon"
+            }
+          >
+            {(p) => (
+              <>
+                <SocialPick path={`${p}.platform`} />
+                <Text path={`${p}.url`} label="Link" placeholder="https://…" />
+              </>
+            )}
           </List>
         )}
       </Group>
       {en && (
-        <Group title="Logo & share images" hint="What people see when your link is shared and in the browser tab.">
-          <Media path="site.logo" label="Logo" maxW={800} format="png" alpha hint="Wide logo with a transparent background works best." />
-          <Media path="site.seo.og" label="Social preview image (1200×630)" maxW={1200} format="jpeg" />
-          <Media path="site.seo.favicon" label="Favicon (square)" maxW={256} format="png" alpha />
-          <Media path="site.seo.apple" label="Apple touch icon (180×180)" maxW={180} format="png" />
+        <Group
+          title="Logo & share images"
+          hint="What people see when your link is shared and in the browser tab."
+        >
+          <Media
+            path="site.logo"
+            label="Logo"
+            maxW={800}
+            format="png"
+            alpha
+            hint="Wide logo with a transparent background works best."
+          />
+          <Media
+            path="site.seo.og"
+            label="Social preview image (1200×630)"
+            maxW={1200}
+            format="jpeg"
+          />
+          <Media
+            path="site.seo.favicon"
+            label="Favicon (square)"
+            maxW={256}
+            format="png"
+            alpha
+          />
+          <Media
+            path="site.seo.apple"
+            label="Apple touch icon (180×180)"
+            maxW={180}
+            format="png"
+          />
         </Group>
       )}
     </>
@@ -79,11 +187,33 @@ function Header() {
     <>
       <Group title="Top-right button">
         <Text path="headerCta.label" label="Button text" />
-        <Text path="headerCta.href" label="Button link" hint="Example: /contact" />
+        <Text
+          path="headerCta.href"
+          label="Button link"
+          hint="Example: /contact"
+        />
       </Group>
-      <Group title="Menu links" hint="Links shown in the website menu, in this order.">
-        <List path="nav" label="Links" max={12} make={() => ({ label: '', href: '/' })} title={(it) => it.label || 'New link'}>
-          {(p) => (<><Text path={`${p}.label`} label="Label" /><Text path={`${p}.href`} label="Address" hint="Example: /services" /></>)}
+      <Group
+        title="Menu links"
+        hint="Links shown in the website menu, in this order."
+      >
+        <List
+          path="nav"
+          label="Links"
+          max={12}
+          make={() => ({ label: "", href: "/" })}
+          title={(it) => it.label || "New link"}
+        >
+          {(p) => (
+            <>
+              <Text path={`${p}.label`} label="Label" />
+              <Text
+                path={`${p}.href`}
+                label="Address"
+                hint="Example: /services"
+              />
+            </>
+          )}
         </List>
       </Group>
     </>
@@ -94,9 +224,18 @@ function PageSeo() {
   return (
     <>
       {PAGE_KEYS.map(([k, name]) => (
-        <Group key={k} title={name} hint="Title and description shown on Google and when the page is shared.">
+        <Group
+          key={k}
+          title={name}
+          hint="Title and description shown on Google and when the page is shared."
+        >
           <Text path={`pages.${k}.title`} label="Page title" />
-          <Text path={`pages.${k}.description`} label="Description" multiline rows={2} />
+          <Text
+            path={`pages.${k}.description`}
+            label="Description"
+            multiline
+            rows={2}
+          />
         </Group>
       ))}
     </>
@@ -105,18 +244,28 @@ function PageSeo() {
 
 function HomeHero() {
   return (
-    <Group title="Home: first screen" hint="The scroll animation frames are part of the design and are managed by your developer. Everything written on top of it is editable here.">
+    <Group
+      title="Home: first screen"
+      hint="The scroll animation frames are part of the design and are managed by your developer. Everything written on top of it is editable here."
+    >
       <Text path="home.hero.eyebrow" label="Small label" />
       <Text path="home.hero.title.0" label="Headline (first line)" />
       <Text path="home.hero.title.1" label="Headline (highlighted line)" />
       <Text path="home.hero.text" label="Paragraph" multiline rows={3} />
       <Text path="home.hero.primaryCta.label" label="WhatsApp button text" />
       <Text path="home.hero.secondaryCta.label" label="Second button text" />
-      <Text path="home.hero.secondaryCta.href" label="Second button link" hint="Example: /portfolio" />
+      <Text
+        path="home.hero.secondaryCta.href"
+        label="Second button link"
+        hint="Example: /portfolio"
+      />
       <Text path="home.hero.badge.title" label="Small note: bold part" />
       <Text path="home.hero.badge.text" label="Small note: text" />
       <Text path="home.hero.scrollHint" label="Scroll hint" />
-      <Text path="home.hero.imageAlt" label="Image description (accessibility & SEO)" />
+      <Text
+        path="home.hero.imageAlt"
+        label="Image description (accessibility & SEO)"
+      />
     </Group>
   );
 }
@@ -125,8 +274,19 @@ function HomeSections() {
   return (
     <>
       <Group title="Highlights strip">
-        <List path="home.stats" label="Items" max={6} make={() => ({ value: '', label: '' })} title={(it) => it.value || 'New item'}>
-          {(p) => (<><Text path={`${p}.value`} label="Big text" /><Text path={`${p}.label`} label="Small text" /></>)}
+        <List
+          path="home.stats"
+          label="Items"
+          max={6}
+          make={() => ({ value: "", label: "" })}
+          title={(it) => it.value || "New item"}
+        >
+          {(p) => (
+            <>
+              <Text path={`${p}.value`} label="Big text" />
+              <Text path={`${p}.label`} label="Small text" />
+            </>
+          )}
         </List>
       </Group>
       <SectionHead base="home.services" label="Services section" link />
@@ -150,8 +310,21 @@ function HomeSections() {
         <Text path="home.cta.whatsapp" label="WhatsApp button text" />
         <Text path="home.cta.contact.label" label="Second button text" />
         <Text path="home.cta.contact.href" label="Second button link" />
-        <Media path="home.cta.watermark" label="Watermark (part of your icon, shown faintly in the corner)" maxW={1400} format="png" alpha hint="Any logo works: it is shown in white. Leave empty for no watermark." />
-        <Num path="home.cta.watermarkOpacity" label="Watermark visibility (%)" min={1} max={40} hint="Around 9 is subtle. Higher is stronger." />
+        <Media
+          path="home.cta.watermark"
+          label="Watermark (part of your icon, shown faintly in the corner)"
+          maxW={1400}
+          format="png"
+          alpha
+          hint="Any logo works: it is shown in white. Leave empty for no watermark."
+        />
+        <Num
+          path="home.cta.watermarkOpacity"
+          label="Watermark visibility (%)"
+          min={1}
+          max={40}
+          hint="Around 9 is subtle. Higher is stronger."
+        />
       </Group>
     </>
   );
@@ -166,16 +339,48 @@ function Services() {
         <Text path="pageHeroes.services.text" label="Text" multiline rows={2} />
       </Group>
       <Group title="Services">
-        <List path="services" label="Services" max={12} make={() => ({ id: '', icon: 'design', title: '', short: '', long: '', points: [], image: '' })} title={(it) => it.title || 'New service'}>
+        <List
+          path="services"
+          label="Services"
+          max={12}
+          make={() => ({
+            id: "",
+            icon: "design",
+            title: "",
+            short: "",
+            long: "",
+            points: [],
+            image: "",
+          })}
+          title={(it) => it.title || "New service"}
+        >
           {(p) => (
             <>
               <Text path={`${p}.title`} label="Title" />
-              <Pick path={`${p}.icon`} label="Icon" options={['design', 'finishing', 'furniture', 'management']} />
-              <Text path={`${p}.short`} label="Short description (cards)" multiline rows={2} />
-              <Text path={`${p}.long`} label="Full description (services page)" multiline rows={4} />
+              <Pick
+                path={`${p}.icon`}
+                label="Icon"
+                options={["design", "finishing", "furniture", "management"]}
+              />
+              <Text
+                path={`${p}.short`}
+                label="Short description (cards)"
+                multiline
+                rows={2}
+              />
+              <Text
+                path={`${p}.long`}
+                label="Full description (services page)"
+                multiline
+                rows={4}
+              />
               <StringList path={`${p}.points`} label="Bullet points" max={10} />
               <Media path={`${p}.image`} label="Image" maxW={1400} />
-              <Text path={`${p}.id`} label="Link id" hint="Leave empty to generate from the title." />
+              <Text
+                path={`${p}.id`}
+                label="Link id"
+                hint="Leave empty to generate from the title."
+              />
             </>
           )}
         </List>
@@ -190,28 +395,95 @@ function Projects() {
       <Group title="Projects page header">
         <Text path="pageHeroes.portfolio.eyebrow" label="Small label" />
         <Text path="pageHeroes.portfolio.title" label="Title" />
-        <Text path="pageHeroes.portfolio.text" label="Text" multiline rows={2} />
+        <Text
+          path="pageHeroes.portfolio.text"
+          label="Text"
+          multiline
+          rows={2}
+        />
       </Group>
       <Group title="Projects" hint="Each project gets its own page.">
-        <List path="projects" label="Projects" max={60} make={() => ({ slug: '', title: '', type: '', location: '', area: '', scope: '', status: 'Delivered', duration: '', summary: '', image: '', imageSize: { w: 0, h: 0 }, gallery: [] })} title={(it) => it.title || 'New project'}>
+        <List
+          path="projects"
+          label="Projects"
+          max={60}
+          make={() => ({
+            slug: "",
+            title: "",
+            type: "",
+            location: "",
+            area: "",
+            scope: "",
+            status: "Delivered",
+            duration: "",
+            summary: "",
+            image: "",
+            imageSize: { w: 0, h: 0 },
+            gallery: [],
+          })}
+          title={(it) => it.title || "New project"}
+        >
           {(p) => (
             <>
               <Text path={`${p}.title`} label="Project name" />
               <div className="grid gap-3 sm:grid-cols-2">
-                <Text path={`${p}.type`} label="Type" placeholder="Apartment, Villa…" />
+                <Text
+                  path={`${p}.type`}
+                  label="Type"
+                  placeholder="Apartment, Villa…"
+                />
                 <Text path={`${p}.location`} label="Location" />
                 <Text path={`${p}.area`} label="Area" placeholder="198 m²" />
-                <Text path={`${p}.scope`} label="Scope" placeholder="Design & finishing" />
-                <Text path={`${p}.status`} label="Status" placeholder="Delivered" />
-                <Text path={`${p}.duration`} label="Duration" placeholder="5 months" />
+                <Text
+                  path={`${p}.scope`}
+                  label="Scope"
+                  placeholder="Design & finishing"
+                />
+                <Text
+                  path={`${p}.status`}
+                  label="Status"
+                  placeholder="Delivered"
+                />
+                <Text
+                  path={`${p}.duration`}
+                  label="Duration"
+                  placeholder="5 months"
+                />
               </div>
-              <Text path={`${p}.summary`} label="Short description" multiline rows={3} />
-              <Media path={`${p}.image`} sizePath={`${p}.imageSize`} label="Cover image" maxW={1600} />
-              <MultiUpload path={`${p}.gallery`} max={30} asString allow="any" />
-              <List path={`${p}.gallery`} label="Gallery (photos or videos)" max={30} make={() => ''} title={(_, i) => `Item ${i + 1}`}>
-                {(g) => <Media path={g} allow="any" maxW={1600} hint={MEDIA_HINT} />}
+              <Text
+                path={`${p}.summary`}
+                label="Short description"
+                multiline
+                rows={3}
+              />
+              <Media
+                path={`${p}.image`}
+                sizePath={`${p}.imageSize`}
+                label="Cover image"
+                maxW={1600}
+              />
+              <MultiUpload
+                path={`${p}.gallery`}
+                max={30}
+                asString
+                allow="any"
+              />
+              <List
+                path={`${p}.gallery`}
+                label="Gallery (photos or videos)"
+                max={30}
+                make={() => ""}
+                title={(_, i) => `Item ${i + 1}`}
+              >
+                {(g) => (
+                  <Media path={g} allow="any" maxW={1600} hint={MEDIA_HINT} />
+                )}
               </List>
-              <Text path={`${p}.slug`} label="Page address" hint="Leave empty to generate from the name. Changing it later changes the project's link." />
+              <Text
+                path={`${p}.slug`}
+                label="Page address"
+                hint="Leave empty to generate from the name. Changing it later changes the project's link."
+              />
             </>
           )}
         </List>
@@ -223,8 +495,20 @@ function Projects() {
 function Testimonials() {
   return (
     <Group title="Testimonials" hint="Use real client reviews only.">
-      <List path="testimonials" label="Reviews" max={12} make={() => ({ name: '', project: '', text: '' })} title={(it) => it.name || 'New review'}>
-        {(p) => (<><Text path={`${p}.name`} label="Client name" /><Text path={`${p}.project`} label="Project" /><Text path={`${p}.text`} label="Review" multiline rows={4} /></>)}
+      <List
+        path="testimonials"
+        label="Reviews"
+        max={12}
+        make={() => ({ name: "", project: "", text: "" })}
+        title={(it) => it.name || "New review"}
+      >
+        {(p) => (
+          <>
+            <Text path={`${p}.name`} label="Client name" />
+            <Text path={`${p}.project`} label="Project" />
+            <Text path={`${p}.text`} label="Review" multiline rows={4} />
+          </>
+        )}
       </List>
     </Group>
   );
@@ -233,8 +517,19 @@ function Testimonials() {
 function Process() {
   return (
     <Group title="How we work (steps)">
-      <List path="process" label="Steps" max={8} make={() => ({ title: '', text: '' })} title={(it, i) => `${i + 1}. ${it.title}`}>
-        {(p) => (<><Text path={`${p}.title`} label="Title" /><Text path={`${p}.text`} label="Text" multiline rows={2} /></>)}
+      <List
+        path="process"
+        label="Steps"
+        max={8}
+        make={() => ({ title: "", text: "" })}
+        title={(it, i) => `${i + 1}. ${it.title}`}
+      >
+        {(p) => (
+          <>
+            <Text path={`${p}.title`} label="Title" />
+            <Text path={`${p}.text`} label="Text" multiline rows={2} />
+          </>
+        )}
       </List>
     </Group>
   );
@@ -249,15 +544,44 @@ function Pricing() {
         <Text path="pricing.intro" label="Intro text" multiline rows={3} />
       </Group>
       <Group title="Levels">
-        <List path="pricing.tiers" label="Levels" max={4} make={() => ({ name: '', price: '', unit: 'per m²', text: '', features: [], featured: false })} title={(it) => it.name || 'New level'}>
+        <List
+          path="pricing.tiers"
+          label="Levels"
+          max={4}
+          make={() => ({
+            name: "",
+            price: "",
+            unit: "per m²",
+            text: "",
+            features: [],
+            featured: false,
+          })}
+          title={(it) => it.name || "New level"}
+        >
           {(p) => (
             <>
               <Text path={`${p}.name`} label="Name" />
-              <Text path={`${p}.price`} label="Price" placeholder="EGP 12,000" />
+              <Text
+                path={`${p}.price`}
+                label="Price"
+                placeholder="EGP 12,000"
+              />
               <Text path={`${p}.unit`} label="Unit" placeholder="per m²" />
-              <Text path={`${p}.text`} label="Short description" multiline rows={2} />
-              <StringList path={`${p}.features`} label="What's included" max={12} />
-              <Check path={`${p}.featured`} label="Highlight this level (Most chosen)" />
+              <Text
+                path={`${p}.text`}
+                label="Short description"
+                multiline
+                rows={2}
+              />
+              <StringList
+                path={`${p}.features`}
+                label="What's included"
+                max={12}
+              />
+              <Check
+                path={`${p}.featured`}
+                label="Highlight this level (Most chosen)"
+              />
             </>
           )}
         </List>
@@ -266,7 +590,12 @@ function Pricing() {
         <Text path="pricing.designFee.label" label="Label" />
         <Text path="pricing.designFee.price" label="Price" />
         <Text path="pricing.designFee.unit" label="Unit" />
-        <StringList path="pricing.notes" label="Notes under the table" max={8} multiline />
+        <StringList
+          path="pricing.notes"
+          label="Notes under the table"
+          max={8}
+          multiline
+        />
       </Group>
       <Group title="Pricing banner">
         <Text path="pricing.cta.title" label="Title" />
@@ -280,8 +609,19 @@ function Pricing() {
 function Faq() {
   return (
     <Group title="Frequently asked questions">
-      <List path="faqs" label="Questions" max={30} make={() => ({ q: '', a: '' })} title={(it) => it.q || 'New question'}>
-        {(p) => (<><Text path={`${p}.q`} label="Question" /><Text path={`${p}.a`} label="Answer" multiline rows={3} /></>)}
+      <List
+        path="faqs"
+        label="Questions"
+        max={30}
+        make={() => ({ q: "", a: "" })}
+        title={(it) => it.q || "New question"}
+      >
+        {(p) => (
+          <>
+            <Text path={`${p}.q`} label="Question" />
+            <Text path={`${p}.a`} label="Answer" multiline rows={3} />
+          </>
+        )}
       </List>
     </Group>
   );
@@ -293,12 +633,29 @@ function Block({ path }) {
   return (
     <>
       <label className="block">
-        <span className="mb-1 block text-xs font-semibold text-ink/70">Block type</span>
-        <select className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm" value={t} onChange={(e) => set(`${path}.t`, e.target.value)}>
-          <option value="p">Paragraph</option><option value="h2">Heading</option><option value="ul">Bullet list</option>
+        <span className="mb-1 block text-xs font-semibold text-ink/70">
+          Block type
+        </span>
+        <select
+          className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm"
+          value={t}
+          onChange={(e) => set(`${path}.t`, e.target.value)}
+        >
+          <option value="p">Paragraph</option>
+          <option value="h2">Heading</option>
+          <option value="ul">Bullet list</option>
         </select>
       </label>
-      {t === 'ul' ? <StringList path={`${path}.items`} label="List items" max={30} /> : <Text path={`${path}.text`} label={t === 'h2' ? 'Heading' : 'Paragraph'} multiline={t !== 'h2'} rows={4} />}
+      {t === "ul" ? (
+        <StringList path={`${path}.items`} label="List items" max={30} />
+      ) : (
+        <Text
+          path={`${path}.text`}
+          label={t === "h2" ? "Heading" : "Paragraph"}
+          multiline={t !== "h2"}
+          rows={4}
+        />
+      )}
     </>
   );
 }
@@ -312,20 +669,55 @@ function Journal() {
         <Text path="pageHeroes.blog.text" label="Text" multiline rows={2} />
       </Group>
       <Group title="Articles" hint="Each article gets its own page.">
-        <List path="posts" label="Articles" max={100} make={() => ({ slug: '', title: '', date: new Date().toISOString().slice(0, 10), readTime: '3 min read', excerpt: '', image: '', body: [{ t: 'p', text: '' }] })} title={(it) => it.title || 'New article'}>
+        <List
+          path="posts"
+          label="Articles"
+          max={100}
+          make={() => ({
+            slug: "",
+            title: "",
+            date: new Date().toISOString().slice(0, 10),
+            readTime: "3 min read",
+            excerpt: "",
+            image: "",
+            body: [{ t: "p", text: "" }],
+          })}
+          title={(it) => it.title || "New article"}
+        >
           {(p) => (
             <>
               <Text path={`${p}.title`} label="Title" />
               <div className="grid gap-3 sm:grid-cols-2">
                 <Text path={`${p}.date`} label="Date" type="date" />
-                <Text path={`${p}.readTime`} label="Reading time" placeholder="4 min read" />
+                <Text
+                  path={`${p}.readTime`}
+                  label="Reading time"
+                  placeholder="4 min read"
+                />
               </div>
-              <Text path={`${p}.excerpt`} label="Short summary" multiline rows={2} />
+              <Text
+                path={`${p}.excerpt`}
+                label="Short summary"
+                multiline
+                rows={2}
+              />
               <Media path={`${p}.image`} label="Cover image" maxW={1600} />
-              <List path={`${p}.body`} label="Article content" max={80} make={() => ({ t: 'p', text: '' })} title={(it, i) => `${i + 1}. ${it.t === 'h2' ? 'Heading' : it.t === 'ul' ? 'List' : 'Paragraph'}`}>
+              <List
+                path={`${p}.body`}
+                label="Article content"
+                max={80}
+                make={() => ({ t: "p", text: "" })}
+                title={(it, i) =>
+                  `${i + 1}. ${it.t === "h2" ? "Heading" : it.t === "ul" ? "List" : "Paragraph"}`
+                }
+              >
                 {(b) => <Block path={b} />}
               </List>
-              <Text path={`${p}.slug`} label="Page address" hint="Leave empty to generate from the title." />
+              <Text
+                path={`${p}.slug`}
+                label="Page address"
+                hint="Leave empty to generate from the title."
+              />
             </>
           )}
         </List>
@@ -341,13 +733,29 @@ function About() {
         <Text path="about.eyebrow" label="Small label" />
         <Text path="about.title" label="Title" />
         <Text path="about.intro" label="Intro" multiline rows={3} />
-        <StringList path="about.story" label="Story paragraphs" max={8} multiline />
+        <StringList
+          path="about.story"
+          label="Story paragraphs"
+          max={8}
+          multiline
+        />
         <Media path="about.image" label="Image" maxW={1400} />
         <Text path="about.imageAlt" label="Image description" />
       </Group>
       <Group title="Values">
-        <List path="about.values" label="Values" max={6} make={() => ({ title: '', text: '' })} title={(it) => it.title || 'New value'}>
-          {(p) => (<><Text path={`${p}.title`} label="Title" /><Text path={`${p}.text`} label="Text" multiline rows={2} /></>)}
+        <List
+          path="about.values"
+          label="Values"
+          max={6}
+          make={() => ({ title: "", text: "" })}
+          title={(it) => it.title || "New value"}
+        >
+          {(p) => (
+            <>
+              <Text path={`${p}.title`} label="Title" />
+              <Text path={`${p}.text`} label="Text" multiline rows={2} />
+            </>
+          )}
         </List>
       </Group>
     </>
@@ -362,15 +770,27 @@ function Contact() {
         <Text path="contact.title" label="Title" />
         <Text path="contact.text" label="Text" multiline rows={2} />
       </Group>
-      <Group title="Contact form" hint="The form opens WhatsApp with the visitor's details. Nothing is stored.">
+      <Group
+        title="Contact form"
+        hint="The form opens WhatsApp with the visitor's details. Nothing is stored."
+      >
         <Text path="contact.form.name" label="Name field" />
         <Text path="contact.form.phone" label="Phone field" />
         <Text path="contact.form.service" label="Service field" />
-        <StringList path="contact.form.services" label="Service options" max={12} />
+        <StringList
+          path="contact.form.services"
+          label="Service options"
+          max={12}
+        />
         <Text path="contact.form.area" label="Unit field" />
         <Text path="contact.form.message" label="Message field" />
         <Text path="contact.form.submit" label="Button text" />
-        <Text path="contact.form.note" label="Note under the button" multiline rows={2} />
+        <Text
+          path="contact.form.note"
+          label="Note under the button"
+          multiline
+          rows={2}
+        />
       </Group>
     </>
   );
@@ -389,15 +809,24 @@ function Footer() {
   );
 }
 
-
 function FontPick({ path, label, fallback }) {
   const { get, set } = useEd();
   const v = get(path) ?? fallback;
   return (
     <label className="block">
-      <span className="mb-1 block text-xs font-semibold text-ink/70">{label}</span>
-      <select className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm" value={v} onChange={(e) => set(path, e.target.value)}>
-        {FONT_OPTIONS.map((f) => <option key={f.key} value={f.key}>{f.label} ({f.kind})</option>)}
+      <span className="mb-1 block text-xs font-semibold text-ink/70">
+        {label}
+      </span>
+      <select
+        className="w-full rounded-xl border border-line bg-white px-3 py-2 text-sm"
+        value={v}
+        onChange={(e) => set(path, e.target.value)}
+      >
+        {FONT_OPTIONS.map((f) => (
+          <option key={f.key} value={f.key}>
+            {f.label} ({f.kind})
+          </option>
+        ))}
       </select>
     </label>
   );
@@ -405,21 +834,51 @@ function FontPick({ path, label, fallback }) {
 
 function Fonts() {
   const { get } = useEd();
-  const h = get('theme.headingFont') ?? DEFAULT_THEME.headingFont;
-  const b = get('theme.bodyFont') ?? DEFAULT_THEME.bodyFont;
+  const h = get("theme.headingFont") ?? DEFAULT_THEME.headingFont;
+  const b = get("theme.bodyFont") ?? DEFAULT_THEME.bodyFont;
   return (
     <>
-      <Group title="Fonts" hint="Pick one font for headings and one for body text. This applies to the English website. The Arabic website uses its own Arabic fonts (Reem Kufi and Tajawal).">
-        <FontPick path="theme.headingFont" label="Headings font" fallback={DEFAULT_THEME.headingFont} />
-        <FontPick path="theme.bodyFont" label="Body text font" fallback={DEFAULT_THEME.bodyFont} />
+      <Group
+        title="Fonts"
+        hint="Pick one font for headings and one for body text. This applies to the English website. The Arabic website uses its own Arabic fonts (Reem Kufi and Tajawal)."
+      >
+        <FontPick
+          path="theme.headingFont"
+          label="Headings font"
+          fallback={DEFAULT_THEME.headingFont}
+        />
+        <FontPick
+          path="theme.bodyFont"
+          label="Body text font"
+          fallback={DEFAULT_THEME.bodyFont}
+        />
       </Group>
       <Group title="Preview">
         <div className="rounded-2xl border border-line bg-white p-5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700" style={{ fontFamily: `var(${fontVar(b)})` }}>Interior design & finishing</p>
-          <h4 className="mt-2 text-4xl font-semibold leading-tight" style={{ fontFamily: `var(${fontVar(h)})` }}>Quiet luxury, built with precision.</h4>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-ink/70" style={{ fontFamily: `var(${fontVar(b)})` }}>From the first site visit to the day you receive your keys: design, a clear bill of quantities and daily supervised execution.</p>
+          <p
+            className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700"
+            style={{ fontFamily: `var(${fontVar(b)})` }}
+          >
+            Interior design & finishing
+          </p>
+          <h4
+            className="mt-2 text-4xl font-semibold leading-tight"
+            style={{ fontFamily: `var(${fontVar(h)})` }}
+          >
+            Quiet luxury, built with precision.
+          </h4>
+          <p
+            className="mt-3 max-w-md text-sm leading-relaxed text-ink/70"
+            style={{ fontFamily: `var(${fontVar(b)})` }}
+          >
+            From the first site visit to the day you receive your keys: design,
+            a clear bill of quantities and daily supervised execution.
+          </p>
         </div>
-        <p className="text-[11px] text-ink/50">Some fonts look best only in capitals or at larger sizes. Check the website after saving.</p>
+        <p className="text-[11px] text-ink/50">
+          Some fonts look best only in capitals or at larger sizes. Check the
+          website after saving.
+        </p>
       </Group>
     </>
   );
@@ -427,27 +886,70 @@ function Fonts() {
 
 function Languages() {
   const { get, hasAr, createAr } = useEd();
-  const on = Boolean(get('i18n.arabicEnabled'));
+  const on = Boolean(get("i18n.arabicEnabled"));
   return (
     <>
-      <Group title="Arabic version" hint="Add an Arabic version of the whole website (right-to-left, pages under /ar). You can turn it off at any time without losing what you wrote.">
-        <Check path="i18n.arabicEnabled" label="Show the Arabic version on the website (adds a language button in the menu)" />
-        {on && !hasAr && <p className="rounded-xl bg-amber-100 p-3 text-xs font-medium text-amber-900">Arabic is on, but you have not created the Arabic content yet. Visitors will see English text with Arabic labels. Create it below, then translate.</p>}
-        {!on && hasAr && <p className="rounded-xl bg-sand p-3 text-xs text-ink/70">Arabic is off. The Arabic pages are hidden, and your Arabic content is saved and ready for when you turn it on.</p>}
+      <Group
+        title="Arabic version"
+        hint="Add an Arabic version of the whole website (right-to-left, pages under /ar). You can turn it off at any time without losing what you wrote."
+      >
+        <Check
+          path="i18n.arabicEnabled"
+          label="Show the Arabic version on the website (adds a language button in the menu)"
+        />
+        {on && !hasAr && (
+          <p className="rounded-xl bg-amber-100 p-3 text-xs font-medium text-amber-900">
+            Arabic is on, but you have not created the Arabic content yet.
+            Visitors will see English text with Arabic labels. Create it below,
+            then translate.
+          </p>
+        )}
+        {!on && hasAr && (
+          <p className="rounded-xl bg-sand p-3 text-xs text-ink/70">
+            Arabic is off. The Arabic pages are hidden, and your Arabic content
+            is saved and ready for when you turn it on.
+          </p>
+        )}
       </Group>
-      <Group title={hasAr ? 'Edit the Arabic content' : 'Create the Arabic content'}>
+      <Group
+        title={hasAr ? "Edit the Arabic content" : "Create the Arabic content"}
+      >
         {hasAr ? (
-          <p className="text-sm text-ink/75">Use the <b>English | العربية</b> buttons at the top of the dashboard to switch between languages. Every section works the same way in both.</p>
+          <p className="text-sm text-ink/75">
+            Use the <b>English | العربية</b> buttons at the top of the dashboard
+            to switch between languages. Every section works the same way in
+            both.
+          </p>
         ) : (
           <>
-            <p className="text-sm text-ink/75">This makes a copy of your English content with the Arabic menu, buttons and section titles already written. Then you translate the rest (projects, prices, articles…) from each section. Nothing is shown to visitors until you turn Arabic on.</p>
-            <button type="button" onClick={createAr} className="press rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-ivory">Create the Arabic version</button>
+            <p className="text-sm text-ink/75">
+              This makes a copy of your English content with the Arabic menu,
+              buttons and section titles already written. Then you translate the
+              rest (projects, prices, articles…) from each section. Nothing is
+              shown to visitors until you turn Arabic on.
+            </p>
+            <button
+              type="button"
+              onClick={createAr}
+              className="press rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-ivory"
+            >
+              Create the Arabic version
+            </button>
           </>
         )}
         <ul className="list-disc space-y-1 ps-5 text-xs text-ink/60">
-          <li>Phone, email, social icons and the logo are shared. Change them once in English.</li>
-          <li>Keep the "page address" of each project and article the same in both languages, so the language button finds the matching page.</li>
-          <li>Anything you add in English (a new project or article) must also be added in Arabic to appear there.</li>
+          <li>
+            Phone, email, social icons and the logo are shared. Change them once
+            in English.
+          </li>
+          <li>
+            Keep the "page address" of each project and article the same in both
+            languages, so the language button finds the matching page.
+          </li>
+          <li>
+            Anything you add in English (a new project or article) must also be
+            added in Arabic to appear there.
+          </li>
         </ul>
       </Group>
     </>
@@ -456,17 +958,38 @@ function Languages() {
 
 function ColorField({ k, label, hint }) {
   const { get, set } = useEd();
-  const v = get(`theme.colors.${k}`) ?? DEFAULT_COLORS[k];
+  const colors = resolveColors(get("theme.colors"));
+  const v = colors[k];
   const [draft, setDraft] = useState(v);
   useEffect(() => setDraft(v), [v]);
-  const commit = (x) => { setDraft(x); if (isHex(x)) set(`theme.colors.${k}`, x.toLowerCase()); };
+  // أول تعديل بيثبّت كل الألوان، فكل لون يبقى مستقل بعد كده
+  const commit = (x) => {
+    setDraft(x);
+    if (isHex(x)) set("theme.colors", { ...colors, [k]: x.toLowerCase() });
+  };
   return (
     <div className="flex items-center gap-3">
-      <input type="color" aria-label={label} value={isHex(v) ? v : '#000000'} onChange={(e) => commit(e.target.value)} className="h-11 w-14 shrink-0 cursor-pointer rounded-lg border border-line bg-white p-1" />
+      <input
+        type="color"
+        aria-label={label}
+        value={isHex(v) ? v : "#000000"}
+        onChange={(e) => commit(e.target.value)}
+        className="h-11 w-14 shrink-0 cursor-pointer rounded-lg border border-line bg-white p-1"
+      />
       <label className="min-w-0 flex-1">
-        <span className="mb-1 block text-xs font-semibold text-ink/70">{label}</span>
-        <input value={draft} onChange={(e) => commit(e.target.value)} maxLength={7} spellCheck={false} className="w-full rounded-xl border border-line bg-white px-3 py-2 font-mono text-sm uppercase outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/30" />
-        <span className="mt-1 block text-[11px] text-ink/50">{hint}</span>
+        <span className="mb-1 block text-xs font-semibold text-ink/70">
+          {label}
+        </span>
+        <input
+          value={draft}
+          onChange={(e) => commit(e.target.value)}
+          maxLength={7}
+          spellCheck={false}
+          className="w-full rounded-xl border border-line bg-white px-3 py-2 font-mono text-sm uppercase outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/30"
+        />
+        {hint && (
+          <span className="mt-1 block text-[11px] text-ink/50">{hint}</span>
+        )}
       </label>
     </div>
   );
@@ -475,75 +998,221 @@ function ColorField({ k, label, hint }) {
 function Badge({ ratio, label }) {
   const ok = ratio >= 4.5;
   return (
-    <li className={`flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-xs ${ok ? 'bg-green-100 text-green-900' : 'bg-red-100 text-red-900'}`}>
-      <span>{label}</span><b>{ratio.toFixed(1)} : 1 {ok ? '✓ readable' : '⚠ hard to read'}</b>
+    <li
+      className={`flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-xs ${ok ? "bg-green-100 text-green-900" : "bg-red-100 text-red-900"}`}
+    >
+      <span>{label}</span>
+      <b>
+        {ratio.toFixed(1)} : 1 {ok ? "✓ readable" : "⚠ hard to read"}
+      </b>
     </li>
   );
 }
 
 function Colors() {
   const { get, set } = useEd();
-  const colors = { ...DEFAULT_COLORS, ...(get('theme.colors') ?? {}) };
-  const t = tokensFor(colors);
+  const c = resolveColors(get("theme.colors"));
   return (
     <>
-      <Group title="Colour presets" hint="Start from a ready palette, then fine-tune below. Changes apply to both languages after you save.">
+      <Group
+        title="Colour presets"
+        hint="Start from a ready palette, then fine-tune each part below. Changes apply to both languages after you save."
+      >
         <div className="flex flex-wrap gap-2">
           {PRESETS.map((p) => (
-            <button key={p.name} type="button" onClick={() => set('theme.colors', { ...p.colors })} className="press flex items-center gap-2 rounded-full border border-ink/20 bg-white px-3.5 py-2 text-xs font-bold hover:bg-sand">
-              <span className="flex">{['background', 'dark', 'accent'].map((k) => <span key={k} className="-ms-1 h-4 w-4 rounded-full border border-white first:ms-0" style={{ background: p.colors[k] }} />)}</span>
+            <button
+              key={p.name}
+              type="button"
+              onClick={() => set("theme.colors", resolveColors(p.colors))}
+              className="press flex items-center gap-2 rounded-full border border-ink/20 bg-white px-3.5 py-2 text-xs font-bold hover:bg-sand"
+            >
+              <span className="flex">
+                {["background", "dark", "accent"].map((k) => (
+                  <span
+                    key={k}
+                    className="-ms-1 h-4 w-4 rounded-full border border-white first:ms-0"
+                    style={{ background: resolveColors(p.colors)[k] }}
+                  />
+                ))}
+              </span>
               {p.name}
             </button>
           ))}
-          <button type="button" onClick={() => set('theme.colors', undefined)} className="press rounded-full border border-ink/20 px-3.5 py-2 text-xs font-bold hover:bg-sand">Reset to original</button>
+          <button
+            type="button"
+            onClick={() => set("theme.colors", undefined)}
+            className="press rounded-full border border-ink/20 px-3.5 py-2 text-xs font-bold hover:bg-sand"
+          >
+            Reset to original
+          </button>
         </div>
       </Group>
-      <Group title="Website colours">
-        {COLOR_FIELDS.map((f) => <ColorField key={f.key} k={f.key} label={f.label} hint={f.hint} />)}
-      </Group>
-      <Group title="Readability check" hint="Text should stay above 4.5 : 1 against its background to be comfortable to read.">
+
+      {COLOR_GROUPS.map((g) => (
+        <Group key={g.title} title={g.title} hint={g.hint}>
+          {g.fields.map((f) => (
+            <ColorField key={f.key} k={f.key} label={f.label} hint={f.hint} />
+          ))}
+        </Group>
+      ))}
+
+      <Group
+        title="Readability check"
+        hint="Text should stay above 4.5 : 1 against its background to be comfortable to read."
+      >
         <ul className="space-y-2">
-          <Badge ratio={contrast(t.ink, t.ivory)} label="Text on the page background" />
-          <Badge ratio={contrast(t.ink, t.sand)} label="Text on soft sections" />
-          <Badge ratio={contrast(t.ivory, t.navy)} label="Light text on dark sections" />
-          <Badge ratio={contrast(t.ink, t['gold-400'])} label="Text on accent buttons" />
-          <Badge ratio={contrast(t['gold-700'], t.ivory)} label="Accent text on the page background" />
+          <Badge
+            ratio={contrast(c.text, c.background)}
+            label="Text on the page background"
+          />
+          <Badge
+            ratio={contrast(c.text, c.soft)}
+            label="Text on soft sections"
+          />
+          <Badge ratio={contrast(c.text, c.card)} label="Text on cards" />
+          <Badge
+            ratio={contrast(c.accentText, c.background)}
+            label="Accent text on the page background"
+          />
+          <Badge
+            ratio={contrast(c.buttonText, c.button)}
+            label="Main button text"
+          />
+          <Badge
+            ratio={contrast(c.onAccent, c.accent)}
+            label="Text on accent buttons"
+          />
+          <Badge
+            ratio={contrast(c.headerText, c.headerBg)}
+            label="Header text"
+          />
+          <Badge
+            ratio={contrast(c.heroText, c.heroOverlay)}
+            label="Text over the first-screen video"
+          />
+          <Badge ratio={contrast(c.bannerText, c.dark)} label="Banner text" />
+          <Badge ratio={contrast(c.footerText, c.footer)} label="Footer text" />
+          <Badge
+            ratio={contrast(c.footerAccent, c.footer)}
+            label="Footer highlights"
+          />
         </ul>
       </Group>
+
       <Group title="Preview">
-        <div className="overflow-hidden rounded-2xl border" style={{ background: t.ivory, borderColor: t.line }}>
+        <div
+          className="overflow-hidden rounded-2xl border"
+          style={{ background: c.background, borderColor: c.border }}
+        >
+          <div
+            className="flex items-center justify-between px-4 py-3 text-xs font-bold"
+            style={{
+              background: c.headerBg,
+              color: c.headerText,
+              borderBottom: `1px solid ${c.border}`,
+            }}
+          >
+            <span>Menu bar</span>
+            <span
+              className="rounded-full px-3 py-1"
+              style={{ background: c.button, color: c.buttonText }}
+            >
+              Book
+            </span>
+          </div>
           <div className="p-5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: t['gold-700'] }}>Interior design</p>
-            <h4 className="mt-2 font-display text-3xl font-semibold" style={{ color: t.ink }}>Quiet luxury, built with precision.</h4>
-            <p className="mt-2 text-sm" style={{ color: t.ink, opacity: 0.7 }}>From the first visit to the day you receive your keys.</p>
-            <span className="mt-4 inline-block rounded-full px-5 py-2 text-xs font-bold" style={{ background: t['gold-400'], color: t.ink }}>Chat on WhatsApp</span>
+            <p
+              className="text-[11px] font-bold uppercase tracking-[0.2em]"
+              style={{ color: c.accentText }}
+            >
+              Interior design
+            </p>
+            <h4
+              className="mt-2 font-display text-3xl font-semibold"
+              style={{ color: c.text }}
+            >
+              Quiet luxury, built with precision.
+            </h4>
+            <p className="mt-2 text-sm" style={{ color: c.text, opacity: 0.7 }}>
+              From the first visit to the day you receive your keys.
+            </p>
+            <span
+              className="mt-4 inline-block rounded-full px-5 py-2 text-xs font-bold"
+              style={{ background: c.accent, color: c.onAccent }}
+            >
+              Chat on WhatsApp
+            </span>
           </div>
-          <div className="p-4 text-sm" style={{ background: t.sand, color: t.ink }}>A soft section with a card</div>
-          <div className="p-5 text-center" style={{ background: t.navy, color: t.ivory }}>
-            <p className="font-display text-xl">Have a unit that needs finishing?</p>
-            <span className="mt-2 inline-block rounded-full px-4 py-1.5 text-xs font-bold" style={{ background: t['gold-400'], color: t.ink }}>Book a consultation</span>
+          <div className="p-4" style={{ background: c.soft }}>
+            <div
+              className="rounded-xl p-3 text-sm"
+              style={{
+                background: c.card,
+                color: c.text,
+                border: `1px solid ${c.border}`,
+              }}
+            >
+              A soft section with a card
+            </div>
           </div>
-          <div className="p-3 text-center text-xs" style={{ background: t.night, color: t.ivory }}>Footer</div>
+          <div
+            className="p-5 text-center"
+            style={{ background: c.dark, color: c.bannerText }}
+          >
+            <p className="font-display text-xl">
+              Have a unit that needs finishing?
+            </p>
+          </div>
+          <div
+            className="p-4 text-center text-xs"
+            style={{ background: c.footer, color: c.footerText }}
+          >
+            <b style={{ color: c.footerAccent }}>EXPLORE</b> · Footer
+          </div>
         </div>
       </Group>
     </>
   );
 }
-
 const UI_LABELS = [
-  ['skip', 'Skip-to-content link'], ['home', '"Home" button (404 page)'], ['projects', '"Projects" button (404 page)'],
-  ['notFoundTitle', '404 page title'], ['notFoundText', '404 page text'], ['mostChosen', 'Badge on the highlighted price level'],
-  ['journalBack', 'Back link on an article'], ['moreJournal', 'Title above more articles'], ['moreProjects', 'Project navigation (accessibility)'],
-  ['fType', 'Project detail: Type'], ['fLocation', 'Project detail: Location'], ['fArea', 'Project detail: Area'], ['fScope', 'Project detail: Scope'], ['fDuration', 'Project detail: Duration'], ['fStatus', 'Project detail: Status'],
-  ['cWhatsapp', 'Contact page: WhatsApp'], ['cPhone', 'Contact page: Phone'], ['cEmail', 'Contact page: Email'], ['cStudio', 'Contact page: Studio'], ['cHours', 'Contact page: Hours'],
-  ['formError', 'Contact form: error message'], ['waHello', 'WhatsApp message: greeting ({name} = visitor name)'], ['waPhone', 'WhatsApp message: Phone'], ['waService', 'WhatsApp message: Service'], ['waUnit', 'WhatsApp message: Unit'], ['waNotes', 'WhatsApp message: Notes'],
-  ['langSwitch', 'Language button text'],
+  ["skip", "Skip-to-content link"],
+  ["home", '"Home" button (404 page)'],
+  ["projects", '"Projects" button (404 page)'],
+  ["notFoundTitle", "404 page title"],
+  ["notFoundText", "404 page text"],
+  ["mostChosen", "Badge on the highlighted price level"],
+  ["journalBack", "Back link on an article"],
+  ["moreJournal", "Title above more articles"],
+  ["moreProjects", "Project navigation (accessibility)"],
+  ["fType", "Project detail: Type"],
+  ["fLocation", "Project detail: Location"],
+  ["fArea", "Project detail: Area"],
+  ["fScope", "Project detail: Scope"],
+  ["fDuration", "Project detail: Duration"],
+  ["fStatus", "Project detail: Status"],
+  ["cWhatsapp", "Contact page: WhatsApp"],
+  ["cPhone", "Contact page: Phone"],
+  ["cEmail", "Contact page: Email"],
+  ["cStudio", "Contact page: Studio"],
+  ["cHours", "Contact page: Hours"],
+  ["formError", "Contact form: error message"],
+  ["waHello", "WhatsApp message: greeting ({name} = visitor name)"],
+  ["waPhone", "WhatsApp message: Phone"],
+  ["waService", "WhatsApp message: Service"],
+  ["waUnit", "WhatsApp message: Unit"],
+  ["waNotes", "WhatsApp message: Notes"],
+  ["langSwitch", "Language button text"],
 ];
 
 function UiLabels() {
   return (
-    <Group title="Small labels" hint="Short texts used around the website. Edit them separately for each language.">
-      {UI_LABELS.map(([k, label]) => <Text key={k} path={`ui.${k}`} label={label} />)}
+    <Group
+      title="Small labels"
+      hint="Short texts used around the website. Edit them separately for each language."
+    >
+      {UI_LABELS.map(([k, label]) => (
+        <Text key={k} path={`ui.${k}`} label={label} />
+      ))}
     </Group>
   );
 }
@@ -551,19 +1220,55 @@ function UiLabels() {
 function AssistantSettings() {
   return (
     <>
-      <Group title="Assistant robot" hint="A small engineer robot that follows visitors on every page. Visitors can drag it anywhere on the screen.">
+      <Group
+        title="Assistant robot"
+        hint="A small engineer robot that follows visitors on every page. Visitors can drag it anywhere on the screen."
+      >
         <Check path="assistant.enabled" label="Show the robot on the website" />
         <Text path="assistant.name" label="Robot name" />
-        <Text path="assistant.greeting" label="Greeting (shown when the website opens)" />
+        <Text
+          path="assistant.greeting"
+          label="Greeting (shown when the website opens)"
+        />
         <Text path="assistant.hint" label="Greeting second line" />
         <Text path="assistant.menuTitle" label="Small title above the menu" />
-        <Pick path="assistant.side" label="Starts on the" options={['right', 'left']} />
-        <Num path="assistant.top" label="Starting height (% from the top)" min={5} max={95} />
-        <Check path="assistant.hideOnHero" label="Hide it while the visitor scrolls through the first-screen video" />
+        <Pick
+          path="assistant.side"
+          label="Starts on the"
+          options={["right", "left"]}
+        />
+        <Num
+          path="assistant.top"
+          label="Starting height (% from the top)"
+          min={5}
+          max={95}
+        />
+        <Check
+          path="assistant.hideOnHero"
+          label="Hide it while the visitor scrolls through the first-screen video"
+        />
       </Group>
-      <Group title="Menu bubbles" hint="What appears around the robot when it is tapped. Use #whatsapp as the link to open WhatsApp.">
-        <List path="assistant.items" label="Bubbles" max={8} make={() => ({ label: '', href: '/' })} title={(it) => it.label || 'New bubble'}>
-          {(p) => (<><Text path={`${p}.label`} label="Text" /><Text path={`${p}.href`} label="Link" hint="Examples: /services, /contact, #whatsapp, https://…" /></>)}
+      <Group
+        title="Menu bubbles"
+        hint="What appears around the robot when it is tapped. Use #whatsapp as the link to open WhatsApp."
+      >
+        <List
+          path="assistant.items"
+          label="Bubbles"
+          max={8}
+          make={() => ({ label: "", href: "/" })}
+          title={(it) => it.label || "New bubble"}
+        >
+          {(p) => (
+            <>
+              <Text path={`${p}.label`} label="Text" />
+              <Text
+                path={`${p}.href`}
+                label="Link"
+                hint="Examples: /services, /contact, #whatsapp, https://…"
+              />
+            </>
+          )}
         </List>
       </Group>
     </>
@@ -571,25 +1276,25 @@ function AssistantSettings() {
 }
 
 export const SECTIONS = [
-  { id: 'general', label: 'General & contact', Comp: General },
-  { id: 'languages', label: 'Languages (Arabic)', Comp: Languages },
-  { id: 'colors', label: 'Colours', Comp: Colors },
-  { id: 'header', label: 'Header & menu', Comp: Header },
-  { id: 'seo', label: 'Page titles (SEO)', Comp: PageSeo },
-  { id: 'hero', label: 'Home: first screen', Comp: HomeHero },
-  { id: 'home', label: 'Home: sections', Comp: HomeSections },
-  { id: 'services', label: 'Services', Comp: Services },
-  { id: 'projects', label: 'Projects', Comp: Projects },
-  { id: 'testimonials', label: 'Testimonials', Comp: Testimonials },
-  { id: 'process', label: 'How we work', Comp: Process },
-  { id: 'pricing', label: 'Pricing', Comp: Pricing },
-  { id: 'faq', label: 'FAQ', Comp: Faq },
-  { id: 'journal', label: 'Journal (blog)', Comp: Journal },
-  { id: 'about', label: 'About', Comp: About },
-  { id: 'contact', label: 'Contact page', Comp: Contact },
-  { id: 'footer', label: 'Footer', Comp: Footer },
-  { id: 'labels', label: 'Small labels', Comp: UiLabels },
-  { id: 'assistant', label: 'Assistant robot', Comp: AssistantSettings },
-  { id: 'fonts', label: 'Fonts', Comp: Fonts },
-  { id: 'storage', label: 'Media storage', Comp: StoragePanel },
+  { id: "general", label: "General & contact", Comp: General },
+  { id: "languages", label: "Languages (Arabic)", Comp: Languages },
+  { id: "colors", label: "Colours", Comp: Colors },
+  { id: "header", label: "Header & menu", Comp: Header },
+  { id: "seo", label: "Page titles (SEO)", Comp: PageSeo },
+  { id: "hero", label: "Home: first screen", Comp: HomeHero },
+  { id: "home", label: "Home: sections", Comp: HomeSections },
+  { id: "services", label: "Services", Comp: Services },
+  { id: "projects", label: "Projects", Comp: Projects },
+  { id: "testimonials", label: "Testimonials", Comp: Testimonials },
+  { id: "process", label: "How we work", Comp: Process },
+  { id: "pricing", label: "Pricing", Comp: Pricing },
+  { id: "faq", label: "FAQ", Comp: Faq },
+  { id: "journal", label: "Journal (blog)", Comp: Journal },
+  { id: "about", label: "About", Comp: About },
+  { id: "contact", label: "Contact page", Comp: Contact },
+  { id: "footer", label: "Footer", Comp: Footer },
+  { id: "labels", label: "Small labels", Comp: UiLabels },
+  { id: "assistant", label: "Assistant robot", Comp: AssistantSettings },
+  { id: "fonts", label: "Fonts", Comp: Fonts },
+  { id: "storage", label: "Media storage", Comp: StoragePanel },
 ];
