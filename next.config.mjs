@@ -19,13 +19,13 @@ const csp = [
 /** @type {import('next').NextConfig} */
 export default {
   serverExternalPackages: ['firebase-admin'],
-  images: {
-    formats: ['image/avif', 'image/webp'],
-    qualities: [75, 80, 95],
-    deviceSizes: [360, 640, 828, 1080, 1440, 1920, 2560, 3840],
-    // مقيّد بدومين الميديا بتاعك بس (عشان محدش يستخدم الـ optimizer لصور تانية)
-    remotePatterns: r2Host ? [{ protocol: 'https', hostname: r2Host, pathname: '/uploads/**' }] : [],
-  },
+ images: {
+  formats: ['image/avif', 'image/webp'],
+  qualities: [75, 80, 95],
+  deviceSizes: [640, 1080, 1920],
+  minimumCacheTTL: 31536000,
+  remotePatterns: r2Host ? [{ protocol: 'https', hostname: r2Host, pathname: '/uploads/**' }] : [],
+},
   poweredByHeader: false,
   compress: true,
   async headers() {
