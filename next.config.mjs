@@ -1,6 +1,7 @@
 let r2Host = null;
 try { r2Host = new URL(process.env.R2_PUBLIC_URL).hostname; } catch {}
 const dev = process.env.NODE_ENV !== 'production';
+const optimize = process.env.IMAGE_OPTIMIZE === 'on';
 const media = r2Host ? ` https://${r2Host}` : '';
 
 // CSP: 'unsafe-inline' للسكريبت لازم عشان Next بيحقن inline scripts.
@@ -20,6 +21,7 @@ const csp = [
 export default {
   serverExternalPackages: ['firebase-admin'],
  images: {
+  unoptimized: !optimize,
   formats: ['image/avif', 'image/webp'],
   qualities: [75, 80, 95],
   deviceSizes: [640, 1080, 1920],
