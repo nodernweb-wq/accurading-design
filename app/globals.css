@@ -171,3 +171,9 @@ details summary::-webkit-details-marker {
     animation: none;
   }
 }
+/* منع سحب الصور وحفظها بالضغط المطوّل على الموبايل */
+img, video {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}

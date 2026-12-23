@@ -1,6 +1,6 @@
 [
   {
-    "AllowedOrigins": ["https://accuradingdesign.com", "https://www.accuradingdesign.com", "http://localhost:3000","https://accuradingdesign.vercel.app"],
+    "AllowedOrigins": ["https://accuration-design.com", "https://www.accuration-design.com", "http://localhost:3000","https://accuradingdesign.vercel.app"],
     "AllowedMethods": ["PUT", "GET", "HEAD"],
     "AllowedHeaders": ["content-type"],
     "ExposeHeaders": ["ETag"],

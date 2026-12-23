@@ -20,7 +20,7 @@ export default async function PortfolioPage({ params }) {
         <div className="columns-1 gap-x-6 sm:columns-2 lg:columns-3 [&>*]:mb-12 [&>*]:break-inside-avoid">
           {projects.map((p, i) => (
             <R key={p.slug} i={i % 3}>
-              <ProjectCard p={p} lang={lang} />
+              <ProjectCard p={p} lang={lang} priority={i < 3} />
             </R>
           ))}
         </div>

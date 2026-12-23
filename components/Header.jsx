@@ -44,6 +44,7 @@ export default function Header({ site, nav, headerCta, lang = "en", arabicEnable
           ? "border-transparent bg-transparent"
           : "border-line/70 bg-header/85 backdrop-blur-md"
       }`}
+      style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
     >
       <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-4 md:h-[84px] md:px-6">
         <Link href={home} className="flex shrink-0 items-center" aria-label={`${site.name} home`}>

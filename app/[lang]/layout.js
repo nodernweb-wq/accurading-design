@@ -1,8 +1,8 @@
 import '../globals.css';
 import { notFound } from 'next/navigation';
 import { getContent } from '@/lib/content';
-import { absUrl, waLink } from '@/lib/links';
-import { DEFAULT_ASSISTANT } from '@/lib/assistantDefaults';
+import { absUrl } from '@/lib/links';
+import { DEFAULT_FAB } from '@/lib/fab';
 import { fontClassName } from '@/lib/fonts';
 import { fontFamilyValue, DEFAULT_THEME } from '@/lib/fontOptions';
 import { LANGS, isLang, dirOf } from '@/lib/i18n';
@@ -10,7 +10,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SiteShell from '@/components/SiteShell';
 import RevealObserver from '@/components/RevealObserver';
-import Assistant from '@/components/Assistant';
+import ContactFab from '@/components/ContactFab';
 import ThemeStyle from '@/components/ThemeStyle';
 
 export function generateStaticParams() {
@@ -20,7 +20,8 @@ export function generateStaticParams() {
 export async function generateViewport({ params }) {
   const { lang } = await params;
   const c = await getContent(isLang(lang) ? lang : 'en');
-  return { themeColor: c.theme?.colors?.background ?? '#FBF8F2', width: 'device-width', initialScale: 1 };
+  // viewportFit: cover = الصفحة تمتد تحت شريط Safari والـ notch
+  return { themeColor: c.theme?.colors?.background ?? '#FBF8F2', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 }
 
 export async function generateMetadata({ params }) {
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }) {
 export default async function RootLayout({ children, params }) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
-  const { site, nav, headerCta, theme, assistant, ui, i18n } = await getContent(lang);
+  const { site, nav, headerCta, theme, fab, ui, i18n } = await getContent(lang);
   if (lang === 'ar' && !i18n?.arabicEnabled) notFound(); // العربي متقفل من الداشبورد
 
   // العربي بيستخدم خطوطه (Reem Kufi للعناوين، Tajawal للنص)
@@ -67,7 +68,7 @@ export default async function RootLayout({ children, params }) {
           skip={ui.skip}
           header={<Header site={site} nav={nav} headerCta={headerCta} lang={lang} arabicEnabled={Boolean(i18n?.arabicEnabled)} langLabel={ui.langSwitch} />}
           footer={<Footer lang={lang} />}
-          extras={<Assistant cfg={{ ...DEFAULT_ASSISTANT, ...(assistant ?? {}) }} wa={waLink(site)} />}
+          extras={<ContactFab cfg={{ ...DEFAULT_FAB, ...(fab ?? {}) }} site={site} />}
         >
           {children}
         </SiteShell>

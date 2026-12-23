@@ -25,8 +25,10 @@ export default async function CtaBand({ title, text, contact = true, lang }) {
                 draggable={false}
                 className="block h-auto w-[320px] select-none md:w-[480px]"
                 style={{
-                  filter: "brightness(255)",
-                  mixBlendMode: "screen",
+                  // ملف JPG قديم (خلفية بيضا): بنقلبه عشان الخلفية تختفي. الـ PNG الجاي من الداشبورد أبيض وشفاف وبيتعرض زي ما هو
+                  ...(/\.jpe?g(\?.*)?$/i.test(wm)
+                    ? { filter: "invert(1)", mixBlendMode: "screen" }
+                    : {}),
                   opacity: (d.watermarkOpacity ?? 9) / 100,
                 }}
               />

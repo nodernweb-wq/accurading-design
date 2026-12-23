@@ -8,6 +8,7 @@ import {
   captureVideoFrame,
   uploadAsset,
   readMediaSize,
+  toWatermark,
 } from "@/lib/upload";
 
 const inp =
@@ -253,6 +254,7 @@ export function Media({
   path,
   posterPath,
   sizePath,
+  watermark = false,
   allow = "image",
   label,
   hint,
@@ -312,7 +314,9 @@ export function Media({
     try {
       const blob = isVid
         ? file
-        : await compressImage(file, { maxW, alpha, format });
+        : watermark
+          ? await toWatermark(file)
+          : await compressImage(file, { maxW, alpha, format });
       const url = await uploadAsset(
         blob,
         isVid ? "video" : "image",
@@ -383,7 +387,7 @@ export function Media({
     <div>
       {label && <span className={lab}>{label}</span>}
       <div className="flex gap-3">
-        <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-xl bg-sand sm:h-32 sm:w-28">
+                <div className={`relative h-28 w-24 shrink-0 overflow-hidden rounded-xl sm:h-32 sm:w-28 ${watermark ? 'bg-navy' : 'bg-sand'}`}>
           {src ? (
             video ? (
               <video
@@ -399,7 +403,7 @@ export function Media({
                 src={src}
                 alt=""
                 loading="lazy"
-                className="h-full w-full object-cover"
+                className={`h-full w-full ${watermark ? 'object-contain p-1' : 'object-cover'}`}
               />
             )
           ) : (

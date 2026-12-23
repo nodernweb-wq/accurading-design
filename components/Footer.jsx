@@ -47,7 +47,7 @@ export default async function Footer({ lang }) {
           <p className="mt-3 text-sm text-footertext/70">{site.areas.join(' · ')}</p>
         </div>
       </Container>
-      <div className="border-t border-footertext/10 py-5 text-center text-xs text-footertext/45">© {new Date().getFullYear()} {site.name}. {f.legal}</div>
+      <div className="border-t border-footertext/10 pt-5 text-center text-xs text-footertext/45" style={{ paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom, 0px))' }}>© {new Date().getFullYear()} {site.name}. {f.legal}</div>
     </footer>
   );
 }

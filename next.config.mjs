@@ -1,8 +1,12 @@
-let r2Host = null;
-try { r2Host = new URL(process.env.R2_PUBLIC_URL).hostname; } catch {}
 const dev = process.env.NODE_ENV !== 'production';
-const optimize = process.env.IMAGE_OPTIMIZE === 'on';
-const media = r2Host ? ` https://${r2Host}` : '';
+
+// دومينات ملفات R2 العامة: الجديد (R2_PUBLIC_URL) + القديم (R2_LEGACY_URL، ممكن أكتر من واحد بفاصلة)
+const origins = [process.env.R2_PUBLIC_URL, ...(process.env.R2_LEGACY_URL || '').split(',')]
+  .map((u) => (u || '').trim())
+  .filter(Boolean)
+  .map((u) => { try { return new URL(u).origin; } catch { return ''; } })
+  .filter(Boolean);
+const media = origins.length ? ` ${[...new Set(origins)].join(' ')}` : '';
 
 // CSP: 'unsafe-inline' للسكريبت لازم عشان Next بيحقن inline scripts.
 // لو ضفت خدمة خارجية (Analytics مثلاً) ضيف دومينها هنا.
@@ -20,14 +24,8 @@ const csp = [
 /** @type {import('next').NextConfig} */
 export default {
   serverExternalPackages: ['firebase-admin'],
- images: {
-  unoptimized: !optimize,
-  formats: ['image/avif', 'image/webp'],
-  qualities: [75, 80, 95],
-  deviceSizes: [640, 1080, 1920],
-  minimumCacheTTL: 31536000,
-  remotePatterns: r2Host ? [{ protocol: 'https', hostname: r2Host, pathname: '/uploads/**' }] : [],
-},
+  // الصور بتتخدم زي ما هي من R2 (من غير Vercel Image Optimization)
+  images: { unoptimized: true },
   poweredByHeader: false,
   compress: true,
   async headers() {

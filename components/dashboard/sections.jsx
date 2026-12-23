@@ -312,11 +312,9 @@ function HomeSections() {
         <Text path="home.cta.contact.href" label="Second button link" />
         <Media
           path="home.cta.watermark"
-          label="Watermark (part of your icon, shown faintly in the corner)"
-          maxW={1400}
-          format="png"
-          alpha
-          hint="Any logo works: it is shown in white. Leave empty for no watermark."
+          label="Watermark (part of your icon, shown faintly in the banner)"
+          watermark
+          hint="Upload your logo on any plain background (white, black or transparent). It is converted automatically into a clean white watermark. Leave empty for no watermark."
         />
         <Num
           path="home.cta.watermarkOpacity"
@@ -551,6 +549,7 @@ function Pricing() {
           make={() => ({
             name: "",
             price: "",
+            priceTo: "",
             unit: "per m²",
             text: "",
             features: [],
@@ -561,11 +560,22 @@ function Pricing() {
           {(p) => (
             <>
               <Text path={`${p}.name`} label="Name" />
-              <Text
-                path={`${p}.price`}
-                label="Price"
-                placeholder="EGP 12,000"
-              />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Text
+                  path={`${p}.price`}
+                  label="Price from"
+                  placeholder="EGP 12,000"
+                />
+                <Text
+                  path={`${p}.priceTo`}
+                  label="Price to (optional)"
+                  placeholder="EGP 18,000"
+                />
+              </div>
+              <p className="-mt-2 text-[11px] text-ink/50">
+                Shown as a range, because the price changes from project to
+                project. Leave "Price to" empty to show a single price.
+              </p>
               <Text path={`${p}.unit`} label="Unit" placeholder="per m²" />
               <Text
                 path={`${p}.text`}
@@ -588,7 +598,8 @@ function Pricing() {
       </Group>
       <Group title="Design fee & notes">
         <Text path="pricing.designFee.label" label="Label" />
-        <Text path="pricing.designFee.price" label="Price" />
+        <Text path="pricing.designFee.price" label="Price from" />
+        <Text path="pricing.designFee.priceTo" label="Price to (optional)" />
         <Text path="pricing.designFee.unit" label="Unit" />
         <StringList
           path="pricing.notes"
@@ -1274,7 +1285,42 @@ function AssistantSettings() {
     </>
   );
 }
-
+function ContactButtons() {
+  return (
+    <Group
+      title="Contact buttons"
+      hint="Round buttons fixed on the corner of every page: WhatsApp (opens the chat directly) and an optional call button under it. The numbers come from General & contact."
+    >
+      <Check
+        path="fab.enabled"
+        label="Show the contact buttons on the website"
+      />
+      <Check
+        path="fab.call"
+        label="Show the call button under the WhatsApp button"
+      />
+      <Pick
+        path="fab.side"
+        label="Side of the screen"
+        options={["right", "left"]}
+      />
+      <Text
+        path="fab.message"
+        label="WhatsApp message (already typed when the visitor opens the chat)"
+        multiline
+        rows={2}
+      />
+      <Text
+        path="fab.whatsappLabel"
+        label="WhatsApp button name (for screen readers)"
+      />
+      <Text
+        path="fab.callLabel"
+        label="Call button name (for screen readers)"
+      />
+    </Group>
+  );
+}
 export const SECTIONS = [
   { id: "general", label: "General & contact", Comp: General },
   { id: "languages", label: "Languages (Arabic)", Comp: Languages },
@@ -1294,7 +1340,7 @@ export const SECTIONS = [
   { id: "contact", label: "Contact page", Comp: Contact },
   { id: "footer", label: "Footer", Comp: Footer },
   { id: "labels", label: "Small labels", Comp: UiLabels },
-  { id: "assistant", label: "Assistant robot", Comp: AssistantSettings },
+  { id: "contactfab", label: "Contact buttons", Comp: ContactButtons },
   { id: "fonts", label: "Fonts", Comp: Fonts },
   { id: "storage", label: "Media storage", Comp: StoragePanel },
 ];
