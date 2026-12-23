@@ -16,18 +16,18 @@ export async function generateMetadata({ params }) {
   const { projects, site } = await getContent(lang);
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
+  const desc = (p.summary || "").replace(/\s+/g, " ").trim().slice(0, 160);
   return {
     title: p.title,
-    description: p.summary,
+    description: desc,
     alternates: { canonical: lp(lang, `/portfolio/${p.slug}`) },
     openGraph: {
       title: `${p.title} | ${site.name}`,
-      description: p.summary,
+      description: desc,
       images: [{ url: p.image }],
     },
   };
 }
-
 export default async function ProjectPage({ params }) {
   const { lang, slug } = await params;
   const { projects, ui } = await getContent(lang);
@@ -70,6 +70,8 @@ export default async function ProjectPage({ params }) {
             <VideoHero
               video={heroVideo}
               cover={p.image}
+              w={p.imageSize?.w}
+              h={p.imageSize?.h}
               title={p.title}
               eyebrow={`${p.type} · ${p.location}`}
               label={watch}

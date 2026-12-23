@@ -27,7 +27,7 @@ export default function Header({ site, nav, headerCta, lang = "en", arabicEnable
       setSolid(true);
       return;
     } // الصفحات اللي مفيهاش hero
-    const onScroll = () => setSolid(hero.getBoundingClientRect().bottom <= 84);
+    const onScroll = () => setSolid(hero.getBoundingClientRect().bottom <= 100);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -44,21 +44,22 @@ export default function Header({ site, nav, headerCta, lang = "en", arabicEnable
           ? "border-transparent bg-transparent"
           : "border-line/70 bg-header/85 backdrop-blur-md"
       }`}
-      style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+      style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
     >
-      <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-4 md:h-[84px] md:px-6">
-        <Link href={home} className="flex shrink-0 items-center" aria-label={`${site.name} home`}>
-          <span className="relative block h-12 w-48 sm:h-14 sm:w-56 md:h-16 md:w-64">
+      <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-3 px-4 md:h-[100px] md:gap-4 md:px-6">
+        <Link href={home} className="flex min-w-0 shrink items-center" aria-label={`${site.name} home`}>
+          <span className="relative block h-[60px] w-[200px] max-w-full sm:h-[68px] sm:w-[240px] md:h-[76px] md:w-[288px]">
             <Image
               src={site.logo}
               alt={site.name}
               fill
-              sizes="(max-width: 640px) 192px, 256px"
+              sizes="(max-width: 640px) 200px, 288px"
               priority
               className="object-contain object-left rtl:object-right"
             />
           </span>
         </Link>
+
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {nav
             .filter((n) => n.href !== headerCta.href)
@@ -105,19 +106,32 @@ export default function Header({ site, nav, headerCta, lang = "en", arabicEnable
           </Link>
         </div>
 
-        <button
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          className={`press grid h-11 w-11 place-items-center rounded-full border lg:hidden ${
-            light
-              ? "border-herotext/40 bg-transparent text-herotext"
-              : "border-line bg-card text-headertext"
-          }`}
-        >
-          {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
+        {/* موبايل: زرار اللغة جنب أيقونة المنيو */}
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <LangSwitch
+            lang={lang}
+            enabled={arabicEnabled}
+            label={langLabel}
+            className={`press grid h-11 place-items-center rounded-full border px-4 text-sm font-semibold ${
+              light
+                ? "border-herotext/40 text-herotext hover:bg-herotext/10"
+                : "border-line text-headertext hover:bg-sand"
+            }`}
+          />
+          <button
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className={`press grid h-11 w-11 place-items-center rounded-full border ${
+              light
+                ? "border-herotext/40 bg-transparent text-herotext"
+                : "border-line bg-card text-headertext"
+            }`}
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </div>
 
       <nav
@@ -137,16 +151,10 @@ export default function Header({ site, nav, headerCta, lang = "en", arabicEnable
             {n.label}
           </Link>
         ))}
-        <LangSwitch
-          lang={lang}
-          enabled={arabicEnabled}
-          label={langLabel}
-          className="press mt-4 block rounded-full border border-line px-6 py-3 text-center text-sm font-semibold"
-        />
         <Link
           href={headerCta.href}
           tabIndex={open ? 0 : -1}
-          className="press mt-3 block rounded-full bg-button px-6 py-3.5 text-center text-sm font-bold text-buttontext"
+          className="press mt-4 block rounded-full bg-button px-6 py-3.5 text-center text-sm font-bold text-buttontext"
         >
           {headerCta.label}
         </Link>

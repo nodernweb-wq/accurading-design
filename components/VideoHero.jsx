@@ -1,42 +1,96 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Play } from 'lucide-react';
 
-// true = أول ما يدوس تشغيل الفيديو يفتح fullscreen كامل. false = يكبر جوه الصفحة بأبعاده
-const FULLSCREEN_ON_PLAY = true;
+// true = على الموبايل أول ما يدوس تشغيل الفيديو يفتح بملء الشاشة. false = يشتغل جوه الكارت
+const FULLSCREEN_ON_PHONES = true;
+const PHONE = '(max-width: 639px)';
+// حدود نسبة الكارت (عرض / طول). قلّل MAX لو الغلاف عريض جداً والكارت طالع رفيع على الموبايل
+const MIN_RATIO = 0.5;
+const MAX_RATIO = 2.4;
+const clampR = (x) => Math.min(MAX_RATIO, Math.max(MIN_RATIO, x));
 
-export default function VideoHero({ video, cover, title, eyebrow, label = 'Watch the video', sizes }) {
+export default function VideoHero({ video, cover, w, h, title, eyebrow, label = 'Watch the video', sizes }) {
   const boxRef = useRef(null);
   const vRef = useRef(null);
+  const fsRef = useRef(false); // إحنا اللي دخّلنا الفيديو fullscreen
   const [started, setStarted] = useState(false);
-  const [ratio, setRatio] = useState(null); // عرض / طول الفيديو الحقيقي
-  const r = ratio || 16 / 9;
+  const [inline, setInline] = useState(false); // بيشتغل جوه الكارت (مش fullscreen)
+  const [vRatio, setVRatio] = useState(null); // نسبة الفيديو الحقيقية
+  const [cRatio, setCRatio] = useState(w > 0 && h > 0 ? w / h : null); // نسبة الغلاف
+
+  // قبل التشغيل: نسبة الغلاف. وهو بيشتغل جوه الكارت: نسبة الفيديو (من غير أشرطة سودا)
+  const r = clampR(started && inline && vRatio ? vRatio : (cRatio ?? vRatio ?? 16 / 9));
+
+  // رجوع للغلاف (لما الفيديو يخلص أو يقفل الـ fullscreen)
+  const reset = () => {
+    fsRef.current = false;
+    try { screen.orientation?.unlock?.(); } catch {}
+    const v = vRef.current;
+    if (v) { v.pause(); v.currentTime = 0; }
+    setStarted(false);
+    setInline(false);
+  };
 
   // التشغيل بيتم جوه الضغطة نفسها، فالمتصفح بيسمح بيه من أول مرة (حتى على iPhone)
   const start = () => {
     const v = vRef.current;
     if (!v) return;
+    const phone = FULLSCREEN_ON_PHONES && window.matchMedia(PHONE).matches;
     setStarted(true);
+    setInline(!phone);
     v.currentTime = 0;
     v.muted = false;
     v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
-    if (FULLSCREEN_ON_PLAY) {
-      try { (v.requestFullscreen?.() ?? v.webkitEnterFullscreen?.())?.catch?.(() => {}); } catch {}
-    } else {
+
+    if (!phone) {
       boxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
     }
+    const fallback = () => { fsRef.current = false; setInline(true); };
+    fsRef.current = true;
+    try {
+      const p = v.requestFullscreen?.(); // أندرويد والمتصفحات العادية
+      if (p) {
+        p.then(() => { if ((vRatio ?? 16 / 9) > 1) screen.orientation?.lock?.('landscape')?.catch?.(() => {}); })
+          .catch(fallback);
+      } else if (v.webkitEnterFullscreen) {
+        v.webkitEnterFullscreen(); // iPhone
+      } else {
+        fallback();
+      }
+    } catch { fallback(); }
   };
 
   const onEnded = () => {
-    setStarted(false);
-    if (vRef.current) vRef.current.currentTime = 0;
+    reset();
+    if (document.fullscreenElement) document.exitFullscreen?.().catch?.(() => {});
   };
+
+  // لما العميل يقفل الـ fullscreen بإيده: نرجع للغلاف
+  useEffect(() => {
+    const v = vRef.current;
+    if (!v) return;
+    const onFs = () => {
+      const active = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!active && fsRef.current) reset();
+    };
+    document.addEventListener('fullscreenchange', onFs);
+    document.addEventListener('webkitfullscreenchange', onFs);
+    v.addEventListener('webkitendfullscreen', reset); // iPhone
+    return () => {
+      document.removeEventListener('fullscreenchange', onFs);
+      document.removeEventListener('webkitfullscreenchange', onFs);
+      v.removeEventListener('webkitendfullscreen', reset);
+    };
+  }, []);
 
   return (
     <div
       ref={boxRef}
       className="relative mx-auto select-none overflow-hidden rounded-[2rem] bg-black [-webkit-touch-callout:none]"
+      // العرض مايخلّيش الارتفاع يعدّي 88% من الشاشة (مهم للغلاف الطويل)
       style={{ aspectRatio: r, width: `min(100%, calc(88dvh * ${r}))` }}
     >
       <video
@@ -49,8 +103,8 @@ export default function VideoHero({ video, cover, title, eyebrow, label = 'Watch
         playsInline
         preload="metadata"
         onLoadedMetadata={(e) => {
-          const { videoWidth: w, videoHeight: h } = e.currentTarget;
-          if (w && h) setRatio(w / h);
+          const { videoWidth: vw, videoHeight: vh } = e.currentTarget;
+          if (vw && vh) setVRatio(vw / vh);
         }}
         onEnded={onEnded}
         onContextMenu={(e) => e.preventDefault()}
@@ -67,7 +121,21 @@ export default function VideoHero({ video, cover, title, eyebrow, label = 'Watch
         className={`group absolute inset-0 block text-start transition-opacity duration-300 ${started ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
       >
         {cover && (
-          <Image src={cover} alt="" fill priority draggable={false} sizes={sizes} quality={95} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+          <Image
+            src={cover}
+            alt=""
+            fill
+            priority
+            draggable={false}
+            data-pin-nopin="true"
+            sizes={sizes}
+            quality={95}
+            onLoad={(e) => {
+              const { naturalWidth: nw, naturalHeight: nh } = e.currentTarget;
+              if (!cRatio && nw && nh) setCRatio(nw / nh);
+            }}
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
         )}
         <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
 

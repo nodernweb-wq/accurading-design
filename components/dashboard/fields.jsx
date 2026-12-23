@@ -25,36 +25,23 @@ export const Group = ({ title, hint, children }) => (
   </section>
 );
 
-export function Text({
-  path,
-  label,
-  hint,
-  multiline,
-  rows = 3,
-  placeholder,
-  type = "text",
-}) {
+export function Text({ path, label, hint, multiline, rows = 3, placeholder, type = 'text', maxLength }) {
   const { get, set } = useEd();
-  const Tag = multiline ? "textarea" : "input";
+  const Tag = multiline ? 'textarea' : 'input';
+  const v = get(path) ?? '';
   return (
     <label className="block">
       <span className={lab}>{label}</span>
-      <Tag
-        dir="auto"
-        className={inp}
-        type={multiline ? undefined : type}
-        rows={multiline ? rows : undefined}
-        value={get(path) ?? ""}
-        placeholder={placeholder}
-        onChange={(e) => set(path, e.target.value)}
-      />
-      {hint && (
-        <span className="mt-1 block text-[11px] text-ink/50">{hint}</span>
+      <Tag dir="auto" className={inp} type={multiline ? undefined : type} rows={multiline ? rows : undefined} maxLength={maxLength} value={v} placeholder={placeholder} onChange={(e) => set(path, e.target.value)} />
+      {(hint || maxLength) && (
+        <span className="mt-1 flex justify-between gap-3 text-[11px] text-ink/50">
+          <span>{hint}</span>
+          {maxLength && <span className="shrink-0 tabular-nums">{String(v).length}/{maxLength}</span>}
+        </span>
       )}
     </label>
   );
 }
-
 export function Num({ path, label, min = 0, max = 100, hint }) {
   const { get, set } = useEd();
   return (

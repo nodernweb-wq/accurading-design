@@ -4,7 +4,7 @@ import { getContent } from '@/lib/content';
 import { absUrl } from '@/lib/links';
 import { DEFAULT_FAB } from '@/lib/fab';
 import { fontClassName } from '@/lib/fonts';
-import { fontFamilyValue, DEFAULT_THEME } from '@/lib/fontOptions';
+import { fontFamilyValue, arFontValue, DEFAULT_THEME, DEFAULT_AR_THEME } from '@/lib/fontOptions';
 import { LANGS, isLang, dirOf } from '@/lib/i18n';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -49,10 +49,9 @@ export default async function RootLayout({ children, params }) {
   const { site, nav, headerCta, theme, fab, ui, i18n } = await getContent(lang);
   if (lang === 'ar' && !i18n?.arabicEnabled) notFound(); // العربي متقفل من الداشبورد
 
-  // العربي بيستخدم خطوطه (Reem Kufi للعناوين، Tajawal للنص)
-  const display = lang === 'ar' ? 'var(--ff-reemkufi)' : fontFamilyValue(theme?.headingFont ?? DEFAULT_THEME.headingFont);
-  const sans = lang === 'ar' ? 'var(--ff-tajawal)' : fontFamilyValue(theme?.bodyFont ?? DEFAULT_THEME.bodyFont);
-
+  // العربي بيستخدم الخطوط اللي العميل اختارها (الافتراضي: Reem Kufi للعناوين، Tajawal للنص)
+  const display = lang === 'ar' ? arFontValue(theme?.arHeadingFont ?? DEFAULT_AR_THEME.arHeadingFont) : fontFamilyValue(theme?.headingFont ?? DEFAULT_THEME.headingFont);
+  const sans = lang === 'ar' ? arFontValue(theme?.arBodyFont ?? DEFAULT_AR_THEME.arBodyFont) : fontFamilyValue(theme?.bodyFont ?? DEFAULT_THEME.bodyFont);
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', inLanguage: lang,
     name: site.name, url: site.url, image: absUrl(site, site.seo.og), logo: absUrl(site, site.logo),

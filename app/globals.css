@@ -177,3 +177,21 @@ img, video {
   -webkit-touch-callout: none;
   user-select: none;
 }
+/* ---------- العربي ---------- */
+/* حروف العربي بتتوصّل ببعض: أي letter-spacing (زي tracking-wide) بيقطّعها */
+html[lang="ar"] * {
+  letter-spacing: normal !important;
+}
+/* عناوين أخف في العربي (الوزن التقيل بيخلّي الخطوط العريضة تبان تقيلة) */
+html[lang="ar"] .font-display,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4 {
+  font-weight: 500;
+}
+/* مفيش italic في العربي */
+html[lang="ar"] em,
+html[lang="ar"] .italic {
+  font-style: normal;
+}

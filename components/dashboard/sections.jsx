@@ -21,7 +21,14 @@ import {
   resolveColors,
   contrast,
 } from "@/lib/themeColors";
-import { FONT_OPTIONS, DEFAULT_THEME, fontVar } from "@/lib/fontOptions";
+import {
+  FONT_OPTIONS,
+  ARABIC_FONT_OPTIONS,
+  DEFAULT_THEME,
+  DEFAULT_AR_THEME,
+  fontVar,
+  arFontVar,
+} from "@/lib/fontOptions";
 
 const MEDIA_HINT =
   "Photos are optimized automatically. Videos: keep them under 30MB when possible.";
@@ -450,9 +457,11 @@ function Projects() {
               </div>
               <Text
                 path={`${p}.summary`}
-                label="Short description"
+                label="Project description"
                 multiline
-                rows={3}
+                rows={8}
+                maxLength={1500}
+                hint="Shown under the project title."
               />
               <Media
                 path={`${p}.image`}
@@ -820,7 +829,7 @@ function Footer() {
   );
 }
 
-function FontPick({ path, label, fallback }) {
+function FontPick({ path, label, fallback, options = FONT_OPTIONS }) {
   const { get, set } = useEd();
   const v = get(path) ?? fallback;
   return (
@@ -833,7 +842,7 @@ function FontPick({ path, label, fallback }) {
         value={v}
         onChange={(e) => set(path, e.target.value)}
       >
-        {FONT_OPTIONS.map((f) => (
+        {options.map((f) => (
           <option key={f.key} value={f.key}>
             {f.label} ({f.kind})
           </option>
@@ -847,11 +856,13 @@ function Fonts() {
   const { get } = useEd();
   const h = get("theme.headingFont") ?? DEFAULT_THEME.headingFont;
   const b = get("theme.bodyFont") ?? DEFAULT_THEME.bodyFont;
+  const ah = get("theme.arHeadingFont") ?? DEFAULT_AR_THEME.arHeadingFont;
+  const ab = get("theme.arBodyFont") ?? DEFAULT_AR_THEME.arBodyFont;
   return (
     <>
       <Group
-        title="Fonts"
-        hint="Pick one font for headings and one for body text. This applies to the English website. The Arabic website uses its own Arabic fonts (Reem Kufi and Tajawal)."
+        title="English fonts"
+        hint="Pick one font for headings and one for body text. This applies to the English website."
       >
         <FontPick
           path="theme.headingFont"
@@ -864,7 +875,7 @@ function Fonts() {
           fallback={DEFAULT_THEME.bodyFont}
         />
       </Group>
-      <Group title="Preview">
+      <Group title="English preview">
         <div className="rounded-2xl border border-line bg-white p-5">
           <p
             className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700"
@@ -889,6 +900,51 @@ function Fonts() {
         <p className="text-[11px] text-ink/50">
           Some fonts look best only in capitals or at larger sizes. Check the
           website after saving.
+        </p>
+      </Group>
+
+      <Group
+        title="Arabic fonts"
+        hint="Applies to the Arabic website (pages under /ar). For a lighter, more elegant look try El Messiri or Noto Kufi Arabic for headings."
+      >
+        <FontPick
+          path="theme.arHeadingFont"
+          label="Arabic headings font"
+          fallback={DEFAULT_AR_THEME.arHeadingFont}
+          options={ARABIC_FONT_OPTIONS}
+        />
+        <FontPick
+          path="theme.arBodyFont"
+          label="Arabic body text font"
+          fallback={DEFAULT_AR_THEME.arBodyFont}
+          options={ARABIC_FONT_OPTIONS}
+        />
+      </Group>
+      <Group title="Arabic preview">
+        <div dir="rtl" className="rounded-2xl border border-line bg-white p-5">
+          <p
+            className="text-xs font-bold text-gold-700"
+            style={{ fontFamily: `var(${arFontVar(ab)})` }}
+          >
+            تصميم داخلي وتشطيب فاخر
+          </p>
+          <h4
+            className="mt-2 text-4xl leading-tight"
+            style={{ fontFamily: `var(${arFontVar(ah)})`, fontWeight: 500 }}
+          >
+            منازل حقيقية، صممناها وسلمناها
+          </h4>
+          <p
+            className="mt-3 max-w-md text-sm leading-loose text-ink/70"
+            style={{ fontFamily: `var(${arFontVar(ab)})` }}
+          >
+            من أول زيارة للموقع لحد يوم استلام المفتاح: تصميم، ومقايسة واضحة،
+            وتنفيذ بإشراف هندسي يومي.
+          </p>
+        </div>
+        <p className="text-[11px] text-ink/50">
+          The fonts are shared by the whole Arabic website. Save, then check a
+          page under /ar.
         </p>
       </Group>
     </>

@@ -23,7 +23,7 @@ export default async function CtaBand({ title, text, contact = true, lang }) {
                 loading="lazy"
                 decoding="async"
                 draggable={false}
-                className="block h-auto w-[320px] select-none md:w-[480px]"
+                className="block h-auto select-none w-[260px] md:w-[360px]"
                 style={{
                   // ملف JPG قديم (خلفية بيضا): بنقلبه عشان الخلفية تختفي. الـ PNG الجاي من الداشبورد أبيض وشفاف وبيتعرض زي ما هو
                   ...(/\.jpe?g(\?.*)?$/i.test(wm)
