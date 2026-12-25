@@ -195,3 +195,7 @@ html[lang="ar"] em,
 html[lang="ar"] .italic {
   font-style: normal;
 }
+html {
+  background-color: #fbf8f2;
+  color-scheme: light;
+}
