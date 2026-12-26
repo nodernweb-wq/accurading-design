@@ -25,18 +25,40 @@ export const Group = ({ title, hint, children }) => (
   </section>
 );
 
-export function Text({ path, label, hint, multiline, rows = 3, placeholder, type = 'text', maxLength }) {
+export function Text({
+  path,
+  label,
+  hint,
+  multiline,
+  rows = 3,
+  placeholder,
+  type = "text",
+  maxLength,
+}) {
   const { get, set } = useEd();
-  const Tag = multiline ? 'textarea' : 'input';
-  const v = get(path) ?? '';
+  const Tag = multiline ? "textarea" : "input";
+  const v = get(path) ?? "";
   return (
     <label className="block">
       <span className={lab}>{label}</span>
-      <Tag dir="auto" className={inp} type={multiline ? undefined : type} rows={multiline ? rows : undefined} maxLength={maxLength} value={v} placeholder={placeholder} onChange={(e) => set(path, e.target.value)} />
+      <Tag
+        dir="auto"
+        className={inp}
+        type={multiline ? undefined : type}
+        rows={multiline ? rows : undefined}
+        maxLength={maxLength}
+        value={v}
+        placeholder={placeholder}
+        onChange={(e) => set(path, e.target.value)}
+      />
       {(hint || maxLength) && (
         <span className="mt-1 flex justify-between gap-3 text-[11px] text-ink/50">
           <span>{hint}</span>
-          {maxLength && <span className="shrink-0 tabular-nums">{String(v).length}/{maxLength}</span>}
+          {maxLength && (
+            <span className="shrink-0 tabular-nums">
+              {String(v).length}/{maxLength}
+            </span>
+          )}
         </span>
       )}
     </label>
@@ -374,7 +396,9 @@ export function Media({
     <div>
       {label && <span className={lab}>{label}</span>}
       <div className="flex gap-3">
-                <div className={`relative h-28 w-24 shrink-0 overflow-hidden rounded-xl sm:h-32 sm:w-28 ${watermark ? 'bg-navy' : 'bg-sand'}`}>
+        <div
+          className={`relative h-28 w-24 shrink-0 overflow-hidden rounded-xl sm:h-32 sm:w-28 ${watermark ? "bg-navy" : "bg-sand"}`}
+        >
           {src ? (
             video ? (
               <video
@@ -390,7 +414,7 @@ export function Media({
                 src={src}
                 alt=""
                 loading="lazy"
-                className={`h-full w-full ${watermark ? 'object-contain p-1' : 'object-cover'}`}
+                className={`h-full w-full ${watermark ? "object-contain p-1" : "object-cover"}`}
               />
             )
           ) : (
@@ -518,7 +542,14 @@ export function Media({
   );
 }
 
-// رفع كذا صورة/فيديو مرة واحدة. asString: بتتضاف كروابط بس (زي gallery)، وإلا كـ { src, alt }
+// ترتيب طبيعي بالاسم: Villa_2 قبل Villa_10 (زي ترتيب الملفات في الفولدر)
+const byFileName = (a, b) =>
+  a.name.localeCompare(b.name, undefined, {
+    numeric: true,
+    sensitivity: "base",
+  });
+
+// رفع كذا صورة/فيديو مرة واحدة، بالترتيب حسب اسم الملف. asString: بتتضاف كروابط بس (زي gallery)، وإلا كـ { src, alt }
 export function MultiUpload({
   path,
   max = 100,
@@ -530,11 +561,13 @@ export function MultiUpload({
   const [st, setSt] = useState({ done: 0, total: 0, err: "" });
   const ref = useRef(null);
   async function onPick(e) {
-    const files = [...(e.target.files || [])].filter(
-      (f) =>
-        f.type.startsWith("image/") ||
-        (allow !== "image" && f.type.startsWith("video/")),
-    );
+    const files = [...(e.target.files || [])]
+      .filter(
+        (f) =>
+          f.type.startsWith("image/") ||
+          (allow !== "image" && f.type.startsWith("video/")),
+      )
+      .sort(byFileName);
     e.target.value = "";
     const take = files.slice(0, Math.max(0, max - (get(path) || []).length));
     if (!take.length) return;
@@ -589,7 +622,8 @@ export function MultiUpload({
       />
       <p className="mt-2 text-[11px] text-ink/50">
         Photos are uploaded in their original quality (JPG, PNG or WebP, up to
-        30MB).
+        30MB). Several files are added in the order of their file names
+        (Villa_01, Villa_02…).
       </p>
       {st.err && (
         <p role="alert" className="mt-2 text-xs font-medium text-red-700">

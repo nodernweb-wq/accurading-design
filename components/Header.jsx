@@ -27,7 +27,7 @@ export default function Header({ site, nav, headerCta, lang = "en", arabicEnable
       setSolid(true);
       return;
     } // الصفحات اللي مفيهاش hero
-    const onScroll = () => setSolid(hero.getBoundingClientRect().bottom <= 100);
+    const onScroll = () => setSolid(hero.getBoundingClientRect().bottom <= 84);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -46,14 +46,14 @@ export default function Header({ site, nav, headerCta, lang = "en", arabicEnable
       }`}
       style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
     >
-      <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-3 px-4 md:h-[100px] md:gap-4 md:px-6">
+      <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-3 px-4 md:h-[84px] md:gap-4 md:px-6">
         <Link href={home} className="flex min-w-0 shrink items-center" aria-label={`${site.name} home`}>
-          <span className="relative block h-[60px] w-[200px] max-w-full sm:h-[68px] sm:w-[240px] md:h-[76px] md:w-[288px]">
+          <span className="relative block h-[62px] w-[230px] max-w-full sm:h-[64px] sm:w-[260px] md:h-[78px] md:w-[320px]">
             <Image
               src={site.logo}
               alt={site.name}
               fill
-              sizes="(max-width: 640px) 200px, 288px"
+              sizes="(max-width: 640px) 230px, 320px"
               priority
               className="object-contain object-left rtl:object-right"
             />
