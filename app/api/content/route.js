@@ -37,6 +37,7 @@ export async function PUT(req) {
   const ar = body?.contentAr && typeof body.contentAr === 'object' ? body.contentAr : null;
   prep(en); prep(ar);
   if (ar) { delete ar.theme; delete ar.i18n; } // الألوان والخطوط وإعدادات اللغة من الإنجليزي بس
+      if (ar?.home?.hero) { for (const k of ['mode', 'video', 'videoMobile', 'poster', 'posterMobile', 'image', 'imageMobile']) delete ar.home.hero[k]; }
 
   // whitelist: zod بيشيل أي حقل مش في الـ schema ويرفض أي لينك/ملف مش آمن
   const issues = [];

@@ -4,8 +4,7 @@ import { Ctx, getIn, setIn } from './ctx';
 import { SECTIONS } from './sections';
 import { createArabicFrom } from '@/lib/arabicBase';
 
-// الألوان والخطوط وإعدادات اللغة مشتركة: بتتعدّل من الشجرة الإنجليزي حتى لو إنت في العربي
-const GLOBAL = /^(i18n|theme)(\.|$)/;
+const GLOBAL = /^(i18n|theme|home\.hero\.(mode|video|poster|image)(Mobile)?)(\.|$)/;
 
 export default function Editor({ initial, initialAr, email, csrf }) {
   const [en, setEn] = useState(initial);

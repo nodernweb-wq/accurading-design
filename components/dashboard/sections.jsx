@@ -249,34 +249,123 @@ function PageSeo() {
   );
 }
 
-function HomeHero() {
+const HERO_MODES = [
+  {
+    key: "scroll",
+    title: "Scroll animation",
+    text: "The original: the background plays like a video as the visitor scrolls.",
+  },
+  {
+    key: "video",
+    title: "Video",
+    text: "A video that plays automatically (muted, looping) when the visitor opens the website.",
+  },
+  { key: "image", title: "Image", text: "One still image." },
+];
+
+function HeroBackground() {
+  const { get, set } = useEd();
+  const mode = get("home.hero.mode") ?? "scroll";
   return (
     <Group
-      title="Home: first screen"
-      hint="The scroll animation frames are part of the design and are managed by your developer. Everything written on top of it is editable here."
+      title="First screen background"
+      hint="What visitors see behind the headline when they open the website. This choice is shared by the English and Arabic websites."
     >
-      <Text path="home.hero.eyebrow" label="Small label" />
-      <Text path="home.hero.title.0" label="Headline (first line)" />
-      <Text path="home.hero.title.1" label="Headline (highlighted line)" />
-      <Text path="home.hero.text" label="Paragraph" multiline rows={3} />
-      <Text path="home.hero.primaryCta.label" label="WhatsApp button text" />
-      <Text path="home.hero.secondaryCta.label" label="Second button text" />
-      <Text
-        path="home.hero.secondaryCta.href"
-        label="Second button link"
-        hint="Example: /portfolio"
-      />
-      <Text path="home.hero.badge.title" label="Small note: bold part" />
-      <Text path="home.hero.badge.text" label="Small note: text" />
-      <Text path="home.hero.scrollHint" label="Scroll hint" />
-      <Text
-        path="home.hero.imageAlt"
-        label="Image description (accessibility & SEO)"
-      />
+      <div role="radiogroup" aria-label="Background type" className="grid gap-2 sm:grid-cols-3">
+        {HERO_MODES.map((m) => (
+          <button
+            key={m.key}
+            type="button"
+            role="radio"
+            aria-checked={mode === m.key}
+            onClick={() => set("home.hero.mode", m.key)}
+            className={`press rounded-2xl border p-3 text-start ${mode === m.key ? "border-ink bg-ink text-ivory" : "border-line bg-white hover:bg-sand"}`}
+          >
+            <span className="block text-sm font-bold">{m.title}</span>
+            <span className={`mt-1 block text-[11px] leading-snug ${mode === m.key ? "text-ivory/75" : "text-ink/60"}`}>{m.text}</span>
+          </button>
+        ))}
+      </div>
+
+      {mode === "video" && (
+        <>
+          <Media
+            path="home.hero.video"
+            posterPath="home.hero.poster"
+            allow="video"
+            label="Video for large screens (computer & tablet)"
+            hint="A landscape video, for example 1920×1080, in MP4. Keep it short (10 to 20 seconds) and under 15MB. It plays without sound. A cover image is created automatically and shown while it loads."
+          />
+          <Media
+            path="home.hero.videoMobile"
+            posterPath="home.hero.posterMobile"
+            allow="video"
+            label="Video for phones (optional)"
+            hint="A portrait video, for example 1080×1920, under 10MB. If you skip it, the large-screen video is used on phones too (and gets cropped on the sides)."
+          />
+          <p className="rounded-xl bg-amber-100 p-3 text-xs font-medium text-amber-900">
+            Until a video is uploaded, the scroll animation is shown.
+          </p>
+        </>
+      )}
+      {mode === "image" && (
+        <>
+          <Media
+            path="home.hero.image"
+            label="Image for large screens (computer & tablet)"
+            hint="A landscape photo, at least 1920px wide. Keep the important part in the middle."
+          />
+          <Media
+            path="home.hero.imageMobile"
+            label="Image for phones (optional)"
+            hint="A portrait photo, for example 1080×1920. If you skip it, the large-screen image is used on phones too (and gets cropped on the sides)."
+          />
+          <p className="rounded-xl bg-amber-100 p-3 text-xs font-medium text-amber-900">
+            Until an image is uploaded, the scroll animation is shown.
+          </p>
+        </>
+      )}
+      {mode === "scroll" && (
+        <p className="rounded-xl bg-sand p-3 text-xs text-ink/70">
+          The scroll animation frames are part of the design and are managed by your developer.
+        </p>
+      )}
+      {mode !== "scroll" && (
+        <p className="text-[11px] text-ink/50">Screens narrower than 768px (phones) get the phone version. Everything else gets the large-screen version.</p>
+      )}
     </Group>
   );
 }
-
+function HomeHero() {
+  return (
+    <>
+      <HeroBackground />
+      <Group
+        title="Home: first screen text"
+        hint="The headline and buttons shown on top of the background."
+      >
+        <Text path="home.hero.eyebrow" label="Small label" />
+        <Text path="home.hero.title.0" label="Headline (first line)" />
+        <Text path="home.hero.title.1" label="Headline (highlighted line)" />
+        <Text path="home.hero.text" label="Paragraph" multiline rows={3} />
+        <Text path="home.hero.primaryCta.label" label="WhatsApp button text" />
+        <Text path="home.hero.secondaryCta.label" label="Second button text" />
+        <Text
+          path="home.hero.secondaryCta.href"
+          label="Second button link"
+          hint="Example: /portfolio"
+        />
+        <Text path="home.hero.badge.title" label="Small note: bold part" />
+        <Text path="home.hero.badge.text" label="Small note: text" />
+        <Text path="home.hero.scrollHint" label="Scroll hint" />
+        <Text
+          path="home.hero.imageAlt"
+          label="Image description (accessibility & SEO)"
+        />
+      </Group>
+    </>
+  );
+}
 function HomeSections() {
   return (
     <>
