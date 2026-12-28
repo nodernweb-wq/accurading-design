@@ -23,7 +23,7 @@ export default function Header({ site, nav, headerCta, lang = "en", arabicEnable
   // شفاف طول ما الـ hero على الشاشة، وصلب بعد ما تعدّيه
   useEffect(() => {
     const hero = document.getElementById("top");
-    if (!hero) {
+    if (!hero || hero.dataset.hero === "media") {
       setSolid(true);
       return;
     } // الصفحات اللي مفيهاش hero

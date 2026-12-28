@@ -348,7 +348,7 @@ function HeroMedia({ hero: h, site, kind, media, poster }) {
   }, [src]);
 
   return (
-    <section id="top" className="relative h-svh min-h-[34rem] overflow-hidden bg-heroover">
+    <section id="top" data-hero="media" className="relative h-svh min-h-[34rem] overflow-hidden bg-heroover">
       {kind === "video" ? (
         <>
           {/* صورة الغلاف تحت الفيديو: بتظهر لحد ما الفيديو يتحمّل */}
